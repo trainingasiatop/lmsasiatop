@@ -18,7 +18,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0B1B3F;backgrou
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .wrap{width:min(1200px,90vw);margin:0 auto;position:relative;z-index:3}
 section{position:relative;width:100%;overflow:hidden}
-.sec{min-height:100vh;padding:96px 0 230px;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink)}
+.sec{min-height:100vh;padding:96px 0 280px;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink)}
 .sec .lead{color:var(--mut)}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--chipbg);color:var(--chipink);font-size:13px;font-weight:700}
 .chip svg{width:16px;height:16px}
@@ -41,13 +41,33 @@ h2.title em{font-style:normal;color:var(--acc)}
 .fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:var(--fxm);mask-image:var(--fxm)}
 #lms,#kalender{--fxm:linear-gradient(90deg,transparent 0 56%,#000 64%)}
 #tools{--fxm:linear-gradient(90deg,#000 0 14%,transparent 22% 78%,#000 86%)}
+.scene{-webkit-mask-image:linear-gradient(#000 62%,transparent 100%);mask-image:linear-gradient(#000 62%,transparent 100%)}
+.fx i.rain{width:2px!important;height:22px!important;border-radius:2px!important;animation-duration:1.4s!important}
+.gull{position:absolute;z-index:1;width:30px;animation:gull 18s linear infinite}
+.gull path{fill:none;stroke:#08324A;stroke-width:2.4;stroke-linecap:round}
+@keyframes gull{from{transform:translate(60vw,0)}to{transform:translate(105vw,-40px)}}
 .fx i{position:absolute;top:-30px;animation:fall linear infinite;opacity:.75}
 @keyframes fall{to{transform:translate(var(--dx,60px),110vh) rotate(var(--r,360deg))}}
+.skyseam{height:300px;position:relative;margin:-1px 0;background:linear-gradient(#030A2A 0%,#0B2E8F 32%,#4FB6EE 68%,#E6F7FF 100%);overflow:hidden}
+.skyseam span{position:absolute;height:150px;border-radius:999px;background:#fff;filter:blur(18px);opacity:.95}
 .seam{height:120px;position:relative;display:grid;place-items:center;z-index:2;margin:-1px 0}
-.seam span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.75);color:#0B1B3F;display:inline-flex;gap:10px;align-items:center;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.seam-x{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.75);color:#0B1B3F;display:inline-flex;gap:10px;align-items:center;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
 
 /* ================= ANGKASA (pembuka) ================= */
 #cover{height:100vh;min-height:640px;background:radial-gradient(1100px 700px at 75% 60%,#0E2F86 0%,#071650 45%,#030A2A 100%);color:#fff}
+.nebula{position:absolute;border-radius:50%;filter:blur(50px);opacity:.45;z-index:0;animation:neb 20s ease-in-out infinite alternate}
+@keyframes neb{to{transform:scale(1.15) translate(20px,-10px)}}
+.milky{position:absolute;left:-10%;top:-20%;width:130%;height:60%;transform:rotate(-14deg);background:radial-gradient(ellipse at center,rgba(200,210,255,.14),transparent 60%);z-index:0}
+.planet{position:absolute;z-index:1;border-radius:50%}
+.ring{position:absolute;border-radius:50%;border:3px solid rgba(255,220,170,.7);transform:rotate(-20deg) scaleY(.32)}
+.comet{position:absolute;z-index:1;width:180px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(25deg);opacity:0;animation:comet 9s ease-in infinite}
+.comet::after{content:"";position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px rgba(180,220,255,.9)}
+@keyframes comet{0%{opacity:0;transform:rotate(25deg) translateX(-200px)}5%{opacity:1}16%{opacity:0;transform:rotate(25deg) translateX(500px)}100%{opacity:0;transform:rotate(25deg) translateX(500px)}}
+.const{position:absolute;z-index:1;opacity:.55}
+.galaxy{position:absolute;z-index:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(190,170,255,.5),transparent 30%,rgba(130,200,255,.45),transparent 60%,rgba(190,170,255,.4),transparent);filter:blur(4px);-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 70%);mask-image:radial-gradient(circle,#000 10%,transparent 70%);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.station{position:absolute;z-index:3;width:120px;animation:stn 40s linear infinite}
+@keyframes stn{0%{transform:translate(58vw,84vh) rotate(-8deg)}50%{transform:translate(92vw,70vh) rotate(6deg)}100%{transform:translate(58vw,84vh) rotate(-8deg)}}
 .stars{position:absolute;inset:0;z-index:0}
 .stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
@@ -57,15 +77,15 @@ h2.title em{font-style:normal;color:var(--acc)}
 .sat1{animation:sat1 26s linear infinite}.sat2{animation:sat2 34s linear infinite;width:54px}
 @keyframes sat1{0%{transform:translate(52vw,12vh) rotate(-10deg)}50%{transform:translate(92vw,30vh) rotate(10deg)}100%{transform:translate(52vw,12vh) rotate(-10deg)}}
 @keyframes sat2{0%{transform:translate(95vw,80vh)}50%{transform:translate(56vw,88vh) rotate(20deg)}100%{transform:translate(95vw,80vh)}}
-.earth{position:absolute;right:max(4vw,calc(50vw - 640px));top:50%;width:min(68vh,44vw);aspect-ratio:1;transform:translateY(-46%);z-index:2;transition:transform 1s cubic-bezier(.7,0,.25,1)}
-.earth::before{content:"";position:absolute;inset:-7%;border-radius:50%;background:radial-gradient(circle,rgba(110,180,255,.45) 55%,rgba(110,180,255,0) 70%)}
+.earth{position:absolute;right:max(1vw,calc(50vw - 690px));top:50%;width:min(82vh,49vw);aspect-ratio:1;transform:translateY(-46%);z-index:2;transition:transform 1s cubic-bezier(.7,0,.25,1)}
+.earth::before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(110,180,255,.45) 55%,rgba(110,180,255,0) 70%)}
 .earth canvas{position:relative;width:100%;height:100%;display:block}
 .shuttle{position:absolute;z-index:3;width:110px;top:22%;left:0;animation:shut 14s ease-in-out infinite}
 @keyframes shut{0%{transform:translateX(56vw) scaleX(1)}45%{transform:translateX(86vw) scaleX(1)}50%{transform:translateX(86vw) scaleX(-1)}95%{transform:translateX(56vw) scaleX(-1)}100%{transform:translateX(56vw) scaleX(1)}}
 .robot{position:absolute;z-index:4;width:96px;left:0;top:0;animation:launch 12s ease-in-out infinite}
 .robot img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.4))}
 @keyframes launch{0%{transform:translate(74vw,48vh) scale(.35);opacity:0}8%{opacity:1}30%{transform:translate(80vw,16vh) scale(.9) rotate(12deg)}55%{transform:translate(90vw,40vh) scale(1.05) rotate(-10deg)}78%{transform:translate(62vw,26vh) scale(.8) rotate(8deg)}94%{transform:translate(72vw,46vh) scale(.4);opacity:1}100%{transform:translate(74vw,48vh) scale(.35);opacity:0}}
-.hero-c{position:absolute;z-index:5;left:max(5vw,calc(50vw - 600px));top:50%;transform:translateY(-50%);width:min(560px,46vw);transition:opacity .5s,transform .7s}
+.hero-c{position:absolute;z-index:5;left:max(5vw,calc(50vw - 600px));top:50%;transform:translateY(-50%);width:min(540px,42vw);transition:opacity .5s,transform .7s}
 .logos{display:inline-flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:7px 16px}
 .logos img{height:22px;width:auto}
 .hero-c .kick{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#cfe0ff}
@@ -83,10 +103,16 @@ h2.title em{font-style:normal;color:var(--acc)}
 .hint i{width:22px;height:36px;border:2px solid rgba(255,255,255,.6);border-radius:12px;position:relative}
 .hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.6s infinite}
 @keyframes sc{to{transform:translateY(12px);opacity:0}}
-#cover.zoom .hero-c,#cover.zoom .hint,#cover.zoom .robot,#cover.zoom .shuttle,#cover.zoom .sat{opacity:0;transition:opacity .3s}
+#cover.zoom .hero-c,#cover.zoom .hint{opacity:0;transition:opacity .3s}
+#cover.zoom .robot,#cover.zoom .shuttle,#cover.zoom .sat,#cover.zoom .station,#cover.zoom .comet{visibility:hidden}
 #cover.zoom .earth{transform:translate(calc(-50vw + 50% + max(4vw,calc(50vw - 640px))),-46%) scale(9)}
-.warp{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;transition:opacity .28s;background:radial-gradient(circle,#fff 0%,var(--wc,#FFE3EC) 60%)}
-.warp.on{opacity:1}
+.warp{position:fixed;inset:0;z-index:80;pointer-events:none;visibility:hidden}
+.warp .tint{position:absolute;inset:0;background:radial-gradient(circle,#fff 0%,var(--wc,#E6F7FF) 70%);opacity:0;transition:opacity .35s}
+.warp i{position:absolute;left:50%;top:50%;width:46vw;height:24vw;margin:-12vw 0 0 -23vw;border-radius:50%;background:radial-gradient(ellipse,#fff 35%,rgba(255,255,255,0) 70%);opacity:0}
+.warp.on{visibility:visible}.warp.on .tint{opacity:1}
+.warp.on i{animation:woosh 1.1s cubic-bezier(.3,0,.2,1) forwards}
+.warp.out .tint{opacity:0;transition:opacity .6s}
+@keyframes woosh{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.25)}35%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x)*5),calc(var(--y)*5)) scale(3.2)}}
 
 /* rel perjalanan (kiri) */
 .rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .3s}
@@ -103,22 +129,22 @@ h2.title em{font-style:normal;color:var(--acc)}
 body.top-level .fs-btn{display:none}
 
 /* ================= 01 TOKYO · MUSIM SEMI (LMS) ================= */
-#lms{--bg1:#FFF5F8;--bg2:#FFDCE8;--ink:#3B1630;--mut:#7A4A63;--acc:#D93A73;--chipbg:#fff;--chipink:#D93A73;--card:#fff;--line:#F7CFDD}
+#lms{--bg1:#E6F7FF;--bg2:#BFEAFA;--ink:#08324A;--mut:#3D6478;--acc:#0B8FD0;--chipbg:#fff;--chipink:#0B8FD0;--card:#fff;--line:#C8EAF7}
 #lms .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 28px}
 .feat div{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;line-height:1.25}
 .feat i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:#fff}
 .feat svg{width:16px;height:16px}
 .lms-art{position:relative;justify-self:center;width:min(380px,100%);aspect-ratio:1}
-.lms-art .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#FFD0DF)}
-.lms-art img{position:absolute;inset:14%;width:72%;animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 26px 24px rgba(120,30,70,.25))}
-.bubble{position:absolute;left:-4%;top:6%;background:#3B1630;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:16px 16px 16px 4px;white-space:nowrap;z-index:2}
+.lms-art .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#BFEAFA)}
+.lms-art img{position:absolute;inset:14%;width:72%;animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 26px 24px rgba(8,50,74,.25))}
+.bubble{position:absolute;left:-4%;top:6%;background:#08324A;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:16px 16px 16px 4px;white-space:nowrap;z-index:2}
 @keyframes float{50%{transform:translateY(-16px)}}
 
 /* ================= 02 TORONTO · MUSIM GUGUR (KALENDER) ================= */
-#kalender{--bg1:#FFF6EA;--bg2:#FFDDB8;--ink:#3A1D06;--mut:#7A5434;--acc:#DB6414;--chipbg:#fff;--chipink:#DB6414;--card:#fff;--line:#F6D6B3}
+#kalender{--bg1:#F5F7FB;--bg2:#DCE2EE;--ink:#1B2233;--mut:#55607A;--acc:#C8102E;--chipbg:#fff;--chipink:#C8102E;--card:#fff;--line:#DDE3EE}
 #kalender .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
-.next{margin-top:24px;background:linear-gradient(140deg,#F7A23B,#DB6414 60%,#B4470A);color:#fff;border-radius:26px;padding:26px;position:relative;overflow:hidden}
+.next{margin-top:24px;background:linear-gradient(140deg,#E8455A,#C8102E 60%,#8E0A20);color:#fff;border-radius:26px;padding:26px;position:relative;overflow:hidden}
 .next small{font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.9}
 .next h3{font-size:20px;line-height:1.3;margin:8px 0 6px}
 .next .meta{font-size:14px;opacity:.92;display:flex;gap:14px;flex-wrap:wrap}
@@ -134,19 +160,19 @@ body.top-level .fs-btn{display:none}
 .cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
 .cal-g .dw{font-size:11px;font-weight:800;color:var(--mut);padding:4px 0}
 .cal-g .d{height:42px;border-radius:12px;display:grid;place-items:center;font-size:14px;font-weight:600;position:relative;border:0;background:none;color:var(--ink);font-family:inherit}
-.cal-g .d.o{color:#cdb9a6}.cal-g .d.t{outline:2px solid var(--acc);outline-offset:-2px}
-.cal-g button.d{background:#FFEBD6;color:var(--acc);font-weight:800;cursor:pointer}
+.cal-g .d.o{color:#b7bfcf}.cal-g .d.t{outline:2px solid var(--acc);outline-offset:-2px}
+.cal-g button.d{background:#FBE3E7;color:var(--acc);font-weight:800;cursor:pointer}
 .cal-g button.d::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .cal-g button.d.sel{background:var(--acc);color:#fff}.cal-g button.d.sel::after{background:#fff}
 .evl{margin-top:16px;display:grid;gap:10px;max-height:280px;overflow:auto;padding-right:4px}
-.ev{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:12px;border-radius:16px;border:1px solid var(--line);background:#FFFBF6}
+.ev{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:12px;border-radius:16px;border:1px solid var(--line);background:#F9FAFD}
 .ev .dd{background:var(--acc);color:#fff;border-radius:12px;text-align:center;padding:6px 0;line-height:1.1}
 .ev .dd b{display:block;font-size:20px}.ev .dd small{font-size:10px;font-weight:700}
 .ev h4{font-size:14px;line-height:1.35}.ev p{font-size:12.5px;color:var(--mut);margin-top:3px}.ev.past{opacity:.55}
 .empty{font-size:14px;color:var(--mut);padding:14px;text-align:center}
 
 /* ================= 03 SWISS ALPS · MUSIM DINGIN (TOOLS) ================= */
-#tools{--bg1:#EEF8FF;--bg2:#C9E8F7;--ink:#0B2A40;--mut:#40637A;--acc:#1586AE;--chipbg:#fff;--chipink:#1586AE;--card:#fff;--line:#CDE6F2}
+#tools{--bg1:#FFFAEE;--bg2:#F3DEAA;--ink:#2E2410;--mut:#6E5A33;--acc:#A87B10;--chipbg:#fff;--chipink:#A87B10;--card:#fff;--line:#F0E1BA}
 #tools .head{text-align:center;max-width:760px;margin:0 auto}
 #tools .lead{margin:0 auto}
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:40px 0 22px}
@@ -164,37 +190,37 @@ body.top-level .fs-btn{display:none}
 .flow-t{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}
 .steps{display:flex;align-items:center;gap:12px}
 .step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;white-space:nowrap;flex:none}
-.step i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#E3F3FA;color:var(--acc);font-style:normal;font-weight:800;font-size:13px}
+.step i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#FBF0D2;color:var(--acc);font-style:normal;font-weight:800;font-size:13px}
 .steps .ln{flex:1;min-width:14px;height:2px;background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 11px)}
 
 /* ================= 04 JAKARTA · TROPIS (KARYAWAN BARU) ================= */
-#welcome{--bg1:#F1FBF4;--bg2:#CDEFD9;--ink:#0D3320;--mut:#3F6B53;--acc:#178F4E;--chipbg:#fff;--chipink:#178F4E;--card:#fff;--line:#CBE9D6}
+#welcome{--bg1:#F2F5FF;--bg2:#D3DEFF;--ink:#0B1B3F;--mut:#4A5B80;--acc:#1F5BFF;--chipbg:#fff;--chipink:#1F5BFF;--card:#fff;--line:#D6E0FA}
 #welcome .wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:56px;align-items:center}
 .lanyard-stage{position:relative;height:500px;display:flex;justify-content:center}
 .lanyard{transform-origin:50% 0;animation:swing 5s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;margin-top:-30px}
 @keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
-.strap{width:44px;height:230px;background:#178F4E;border-radius:0 0 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+.strap{width:44px;height:230px;background:#1F5BFF;border-radius:0 0 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
 .strap span{writing-mode:vertical-rl;color:#fff;font-weight:800;font-size:12px;letter-spacing:.3em}
 .clip{width:54px;height:28px;background:#1c2233;border-radius:8px;display:grid;place-items:center}
 .clip::after{content:"";width:16px;height:16px;border-radius:50%;background:#3a4258}
 .ring{width:28px;height:24px;border:5px solid #9aa6bd;border-radius:50%;margin-top:-6px}
-.idcard{margin-top:-6px;width:260px;background:linear-gradient(160deg,#2FB36B,#147a42);border-radius:24px;padding:14px;box-shadow:0 40px 60px -26px rgba(13,51,32,.6)}
+.idcard{margin-top:-6px;width:260px;background:linear-gradient(160deg,#3E8BFF,#1747d6);border-radius:24px;padding:14px;box-shadow:0 40px 60px -26px rgba(13,51,32,.6)}
 .idin{background:#fff;border-radius:16px;overflow:hidden;margin-top:12px}
-.idin .top{padding:12px;display:flex;justify-content:center;border-bottom:3px solid #178F4E}.idin .top img{height:28px}
-.idin .photo{height:160px;background:linear-gradient(180deg,#F1FBF4,#CDEFD9);display:flex;align-items:flex-end;justify-content:center}
+.idin .top{padding:12px;display:flex;justify-content:center;border-bottom:3px solid #1F5BFF}.idin .top img{height:28px}
+.idin .photo{height:160px;background:linear-gradient(180deg,#EEF3FF,#D3DEFF);display:flex;align-items:flex-end;justify-content:center}
 .idin .photo img{height:142px}
-.idin .bot{background:#178F4E;color:#fff;text-align:center;padding:12px 10px 10px}
+.idin .bot{background:#1F5BFF;color:#fff;text-align:center;padding:12px 10px 10px}
 .idin .bot b{display:block;font-size:22px;letter-spacing:.06em}.idin .bot small{font-size:11px;opacity:.9}
 .onb{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
 .onb a{padding:22px;display:flex;flex-direction:column;gap:10px;transition:.25s;position:relative}
 .onb a:hover{transform:translateY(-4px)}
 .onb .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}.onb .ic svg{width:22px;height:22px}
 .onb b{font-size:17px;line-height:1.25}.onb p{font-size:13.5px;color:var(--mut);line-height:1.55}
-.onb .tag{position:absolute;top:18px;right:18px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--acc);background:#E5F6EC;padding:5px 9px;border-radius:999px}
+.onb .tag{position:absolute;top:18px;right:18px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--acc);background:#E6EDFF;padding:5px 9px;border-radius:999px}
 .onb .more{font-size:13px;font-weight:800;color:var(--acc);margin-top:auto}
 .plane{position:absolute;top:22px;left:0;z-index:4;display:flex;align-items:center;animation:fly 24s linear infinite;pointer-events:none}
-.plane .flag{background:#FFC93C;color:#0D3320;font-weight:800;font-size:14px;padding:10px 22px 10px 16px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);white-space:nowrap}
-.plane .rope{width:50px;height:2px;background:#8fb8a0}
+.plane .flag{background:#FFC93C;color:#0B1B3F;font-weight:800;font-size:14px;padding:10px 22px 10px 16px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);white-space:nowrap}
+.plane .rope{width:50px;height:2px;background:#9fb3d9}
 @keyframes fly{from{transform:translateX(-60vw)}to{transform:translateX(110vw)}}
 
 /* ================= 05 PARIS · MUSIM PANAS (GALERI) ================= */
@@ -219,10 +245,16 @@ body.top-level .fs-btn{display:none}
 .lb button{position:absolute;top:20px;right:24px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
 
 /* ================= 06 ISLANDIA · AURORA (KONTAK) ================= */
-#kontak{--bg1:#0B2236;--bg2:#061420;--ink:#fff;--mut:rgba(255,255,255,.78);--acc:#3FE0A8;--chipbg:rgba(255,255,255,.1);--chipink:#9FF5D3;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);padding-bottom:0}
-.aurora{position:absolute;inset:0 0 auto 0;height:70%;z-index:0;pointer-events:none;filter:blur(30px);opacity:.75}
-.aurora b{position:absolute;width:60%;height:120px;border-radius:50%;animation:au 12s ease-in-out infinite alternate}
-@keyframes au{to{transform:translateX(18%) skewX(-12deg) scaleY(1.4)}}
+#kontak{--bg1:#0B2236;--bg2:#061420;--ink:#fff;--mut:rgba(255,255,255,.78);--acc:#3FE0A8;--chipbg:rgba(255,255,255,.1);--chipink:#9FF5D3;--card:rgba(6,20,34,.78);--line:rgba(255,255,255,.18);padding-bottom:0}
+#kontak .card{backdrop-filter:blur(10px)}
+#kontak h2.title,#kontak .lead,#kontak .mailbig{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.aurora{position:absolute;inset:0 0 auto 0;height:78%;z-index:0;pointer-events:none;overflow:hidden}
+.aurora b{position:absolute;width:70%;height:260px;border-radius:50%;filter:blur(28px);mix-blend-mode:screen;opacity:.8;animation:au 14s ease-in-out infinite alternate,hue 18s linear infinite}
+.aurora .cur{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(160,255,220,.0) 0 18px,rgba(160,255,220,.16) 22px,rgba(160,255,220,0) 30px);-webkit-mask-image:radial-gradient(ellipse 60% 40% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 40% at 50% 30%,#000,transparent 75%);animation:cur 9s linear infinite;mix-blend-mode:screen}
+@keyframes au{0%{transform:translateX(-6%) skewX(8deg) scaleY(.8)}50%{transform:translateX(10%) skewX(-14deg) scaleY(1.35)}100%{transform:translateX(22%) skewX(6deg) scaleY(1)}}
+@keyframes hue{to{filter:blur(28px) hue-rotate(70deg)}}
+@keyframes cur{to{background-position:300px 0}}
+.lake{position:absolute;left:0;right:0;bottom:84px;height:70px;z-index:1;background:linear-gradient(90deg,rgba(43,227,160,.0),rgba(43,227,160,.25),rgba(63,184,255,.2),rgba(165,123,255,.25),rgba(43,227,160,0));filter:blur(10px);animation:hue 18s linear infinite}
 .kgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:start}
 .mailbig{display:inline-block;margin-top:18px;font-size:clamp(22px,2.6vw,34px);font-weight:800;border-bottom:3px solid var(--acc);padding-bottom:4px;word-break:break-word}
 .cards{display:grid;gap:12px}
@@ -234,7 +266,7 @@ a.ccard:hover{transform:translateX(4px)}
 .foot{margin-top:260px;border-top:1px solid rgba(255,255,255,.16);padding:24px 0 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.75);position:relative;z-index:3}
 
 /* embed per bagian */
-body.embed .seam,body.embed .rail{display:none}
+body.embed .skyseam,body.embed .seam,body.embed .rail{display:none}
 body.embed section{display:none}body.embed section.show{display:block}
 
 @media (max-width:1000px){
@@ -255,19 +287,29 @@ body.embed section{display:none}body.embed section.show{display:block}
 </head>
 <body>
 <a class="fs-btn" href="https://asiatopjaya.sharepoint.com/sites/ASIATOPLEARNINGCENTER?env=WebView" target="_top" title="Buka dalam tampilan layar penuh"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></i>Layar penuh</a>
-<div class="warp" id="warp"></div>
+<div class="warp" id="warp"><div class="tint"></div><i style="--x:-18vw;--y:-10vh"></i><i style="--x:16vw;--y:-14vh;animation-delay:.05s"></i><i style="--x:-12vw;--y:14vh;animation-delay:.1s"></i><i style="--x:20vw;--y:12vh;animation-delay:.08s"></i><i style="--x:0vw;--y:0vh;animation-delay:.18s"></i><i style="--x:-26vw;--y:2vh;animation-delay:.14s"></i><i style="--x:26vw;--y:-2vh;animation-delay:.12s"></i></div>
 <nav class="rail" id="rail" aria-label="Rute perjalanan">
-  <a href="#lms" style="--c:#D93A73"><span>Tokyo · LMS</span></a>
-  <a href="#kalender" style="--c:#DB6414"><span>Toronto · Kalender</span></a>
-  <a href="#tools" style="--c:#1586AE"><span>Swiss · Competency</span></a>
-  <a href="#welcome" style="--c:#178F4E"><span>Jakarta · Karyawan Baru</span></a>
+  <a href="#lms" style="--c:#0B8FD0"><span>California · LMS</span></a>
+  <a href="#kalender" style="--c:#C8102E"><span>London · Kalender</span></a>
+  <a href="#tools" style="--c:#A87B10"><span>Dubai · Competency</span></a>
+  <a href="#welcome" style="--c:#1F5BFF"><span>Jakarta · Karyawan Baru</span></a>
   <a href="#galeri" style="--c:#8B5CF6"><span>Paris · Galeri</span></a>
   <a href="#kontak" style="--c:#2BC48F"><span>Islandia · Kontak</span></a>
 </nav>
 
 <!-- ======================= ANGKASA ======================= -->
 <section id="cover">
+  <div class="milky"></div>
+  <span class="nebula" style="left:30%;top:-10%;width:420px;height:300px;background:#6B3FD1"></span>
+  <span class="nebula" style="right:-6%;bottom:-12%;width:520px;height:380px;background:#1FA6C9;animation-delay:-8s"></span>
+  <span class="nebula" style="left:-8%;bottom:-16%;width:420px;height:300px;background:#3E2C9E;animation-delay:-4s"></span>
   <div class="stars" id="stars"></div>
+  <span class="galaxy" style="right:30%;bottom:4%"></span>
+  <span class="comet" style="top:8%;left:52%"></span><span class="comet" style="top:4%;left:20%;animation-delay:-4s"></span><span class="comet" style="top:70%;left:60%;animation-delay:-6.5s"></span>
+  <span class="planet" style="top:5%;left:3%;width:38px;height:38px;background:radial-gradient(circle at 35% 35%,#ffe9c2,#d59a55)"><span class="ring" style="left:-22px;top:4px;width:82px;height:30px"></span></span>
+  <span class="planet" style="top:30%;right:2.5%;width:18px;height:18px;background:radial-gradient(circle at 35% 35%,#ffd2d2,#c75151)"></span>
+  <svg class="const" style="left:3%;bottom:5%;width:150px" viewBox="0 0 150 60"><g stroke="#cfe0ff" stroke-width="1"><path d="M5 50 L35 30 L70 38 L100 12 L140 20"/></g><g fill="#fff"><circle cx="5" cy="50" r="2.5"/><circle cx="35" cy="30" r="2"/><circle cx="70" cy="38" r="2.5"/><circle cx="100" cy="12" r="2"/><circle cx="140" cy="20" r="3"/></g></svg>
+  <svg class="station" viewBox="0 0 160 70" aria-hidden="true"><rect x="0" y="26" width="46" height="18" fill="#3E8BFF" stroke="#cfe0ff"/><rect x="114" y="26" width="46" height="18" fill="#3E8BFF" stroke="#cfe0ff"/><rect x="46" y="32" width="68" height="6" fill="#cfd6e4"/><rect x="62" y="22" width="36" height="26" rx="6" fill="#F2F5FB"/><rect x="74" y="8" width="12" height="54" rx="4" fill="#dfe5f0"/><circle cx="80" cy="35" r="5" fill="#F2A900"/></svg>
   <span class="moon" style="top:7%;left:44%;width:46px;height:46px;background:radial-gradient(circle at 35% 35%,#fffdf2,#d9d4c0);box-shadow:0 0 30px 6px rgba(255,255,230,.3)"></span>
   <span class="moon" style="top:6%;right:6%;width:30px;height:30px;background:radial-gradient(circle at 35% 35%,#ffe1c8,#c98a5c)"></span>
   <span class="moon" style="bottom:9%;left:44%;width:22px;height:22px;background:radial-gradient(circle at 35% 35%,#e3f0ff,#8aa6c8)"></span>
@@ -287,62 +329,63 @@ body.embed section{display:none}body.embed section.show{display:block}
       <button class="btn btn-white" data-go="lms">Mulai Perjalanan <span class="ar">↓</span></button>
     </div>
     <nav class="dest">
-      <a href="#lms" data-go="lms"><i style="background:#FF8DB4"></i><span>LMS Asiatop<small>Tokyo · Semi</small></span></a>
-      <a href="#kalender" data-go="kalender"><i style="background:#F7A23B"></i><span>Kalender<small>Toronto · Gugur</small></span></a>
-      <a href="#tools" data-go="tools"><i style="background:#6FD0E6"></i><span>Competency<small>Swiss · Dingin</small></span></a>
-      <a href="#welcome" data-go="welcome"><i style="background:#47cf86"></i><span>Karyawan Baru<small>Jakarta · Tropis</small></span></a>
-      <a href="#galeri" data-go="galeri"><i style="background:#B892FF"></i><span>Galeri<small>Paris · Panas</small></span></a>
-      <a href="#kontak" data-go="kontak"><i style="background:#3FE0A8"></i><span>Kontak<small>Islandia · Aurora</small></span></a>
+      <a href="#lms" data-go="lms"><i style="background:#36C5E0"></i><span>LMS Asiatop<small>Explore kelas &amp; materi</small></span></a>
+      <a href="#kalender" data-go="kalender"><i style="background:#E8455A"></i><span>Kalender<small>Explore jadwal training</small></span></a>
+      <a href="#tools" data-go="tools"><i style="background:#E2B23C"></i><span>Competency<small>Explore level kompetensi</small></span></a>
+      <a href="#welcome" data-go="welcome"><i style="background:#5B8CFF"></i><span>Karyawan Baru<small>Explore orientasi</small></span></a>
+      <a href="#galeri" data-go="galeri"><i style="background:#B892FF"></i><span>Galeri<small>Explore momen budaya</small></span></a>
+      <a href="#kontak" data-go="kontak"><i style="background:#3FE0A8"></i><span>Kontak<small>Explore cara menghubungi</small></span></a>
     </nav>
   </div>
   <div class="hint"><i></i>SCROLL</div>
 </section>
 
-<!-- ======================= 01 TOKYO · LMS ======================= -->
+<div class="skyseam" aria-hidden="true"><span style="left:-4%;bottom:-40px;width:34%"></span><span style="left:24%;bottom:-60px;width:30%"></span><span style="left:50%;bottom:-36px;width:32%"></span><span style="left:76%;bottom:-56px;width:30%"></span></div>
+<!-- ======================= 01 · PANTAI CALIFORNIA · LMS ======================= -->
 <section id="lms" class="sec">
-  <div class="fx" data-fx="petal"></div>
-  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M560 260 L860 52 Q880 40 900 52 L1200 260Z" fill="#9DB3DD"/><path d="M800 94 L860 52 Q880 40 900 52 L960 94 L935 86 L912 100 L890 84 L866 102 L842 86 L820 100Z" fill="#fff"/>
-    <g fill="#5A2440"><rect x="1236" y="110" width="40" height="150"/><path d="M1206 110h100l-16-14h-68Z"/><path d="M1212 150h88l-14-12h-60Z"/><path d="M1216 190h80l-12-12h-56Z"/><rect x="1253" y="70" width="6" height="26"/></g>
-    <path d="M0 210 Q240 160 520 200 T1060 196 T1440 186 V260 H0Z" fill="#F8B8CE"/><path d="M0 236 Q360 206 720 232 T1440 222 V260 H0Z" fill="#EE93B3"/>
-    <g><rect x="126" y="150" width="10" height="70" fill="#7A3B55"/><circle cx="131" cy="140" r="46" fill="#FFB6CC"/><circle cx="100" cy="158" r="30" fill="#FFC9D9"/><circle cx="164" cy="160" r="32" fill="#FF9EBB"/></g>
-    <g><rect x="1376" y="160" width="8" height="60" fill="#7A3B55"/><circle cx="1380" cy="150" r="38" fill="#FFB6CC"/><circle cx="1352" cy="166" r="24" fill="#FF9EBB"/></g>
-  </svg></div>
+  
+  <svg class="gull" style="top:120px" viewBox="0 0 34 12"><path d="M1 6 Q9 -2 17 7 Q25 -2 33 6"/></svg><svg class="gull" style="top:170px;animation-delay:-7s;width:22px" viewBox="0 0 34 12"><path d="M1 6 Q9 -2 17 7 Q25 -2 33 6"/></svg><div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1180" cy="70" r="46" fill="#FFE38A" opacity=".9"/>
+<path d="M0 150 Q360 132 720 146 T1440 140 V260 H0Z" fill="#7FD6F2"/><path d="M0 172 Q240 156 480 170 T960 166 T1440 162 V260 H0Z" fill="#36C5E0"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M80 186 q30 -12 60 0"/><path d="M420 198 q30 -12 60 0"/><path d="M820 190 q30 -12 60 0"/></g>
+<path d="M0 214 Q360 200 720 212 T1440 206 V260 H0Z" fill="#1BA6CF"/><path d="M0 236 Q480 218 960 232 T1440 228 V260 H0Z" fill="#F3E3C3"/>
+<path d="M1220 260 L1250 130 Q1300 112 1360 124 L1440 118 V260Z" fill="#5E7E92"/>
+<g><path d="M1308 128 L1314 60 L1330 60 L1336 128Z" fill="#fff"/><rect x="1310" y="78" width="24" height="9" fill="#E8455A"/><rect x="1311" y="100" width="22" height="9" fill="#E8455A"/><path d="M1306 60h32l-6-14h-20Z" fill="#08324A"/><circle cx="1322" cy="52" r="4" fill="#FFE38A"/></g>
+<g><path d="M330 178 L330 120 L368 172Z" fill="#fff"/><path d="M326 178 L326 128 L300 172Z" fill="#DDF3FB"/><path d="M296 180h80l-12 12h-56Z" fill="#08324A"/></g>
+<g><path d="M620 168 L620 132 L644 164Z" fill="#fff"/><path d="M604 170h46l-8 8h-32Z" fill="#08324A"/></g></svg></div>
   <div class="wrap">
     <div class="reveal">
-      <span class="chip"><span class="num">01</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Tokyo, Jepang · Musim Semi</span>
+      <span class="chip"><span class="num">01</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Pantai California, Amerika Utara · Musim Panas</span>
       <h2 class="title">Learning Center <em>Asiatop</em></h2>
-      <p class="lead">Seperti sakura di musim semi, semua dimulai dari belajar. Pusat onboarding, training, tools kerja, SOP, dan pengembangan kompetensi ada di satu tempat.</p>
+      <p class="lead">Seperti ombak yang tak pernah berhenti, belajar juga terus bergerak. Pusat onboarding, training, tools kerja, SOP, dan pengembangan kompetensi ada di satu tempat.</p>
       <div class="feat">
         <div><i style="background:#3E8BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></i>Onboarding</div>
         <div><i style="background:#E23B3B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>Sales Development</div>
         <div><i style="background:#F2A900"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z"/></svg></i>Kelas &amp; Materi</div>
         <div><i style="background:#7B61FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></i>Kalender Training</div>
         <div><i style="background:#2FB36B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></i>Assessment</div>
-        <div><i style="background:#3B1630"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></i>Tools Kerja &amp; SOP</div>
+        <div><i style="background:#08324A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></i>Tools Kerja &amp; SOP</div>
       </div>
       <a class="btn btn-acc" href="https://asiatopjaya.sharepoint.com/sites/ASIATOPLEARNINGCENTER/SitePages/LMS-Asiatop.aspx?env=WebView" target="_top">Masuk ke LMS Asiatop <span class="ar">→</span></a>
     </div>
     <div class="lms-art reveal d2"><div class="disc"></div><div class="bubble">Semangat Pagi! Yuk belajar</div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMCAtMTQgMjQwIDI5MCIgYXJpYS1oaWRkZW49InRydWUiIHN0eWxlPSJvdmVyZmxvdzp2aXNpYmxlIj4KPGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJtcmgiIGN4PSIuMzgiIGN5PSIuMyIgcj0iLjc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjRUVGM0ZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQzNEMkYyIi8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtcnMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzRThCRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzQ3RDEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGVsbGlwc2UgY2xhc3M9Im0tc2hhZG93IiBjeD0iMTAwIiBjeT0iMjI4IiByeD0iNTQiIHJ5PSI3IiBmaWxsPSIjMEUzQTEyIiBvcGFjaXR5PSIuMjIiLz4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJtcmYiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkY2QjAiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI0ZGQzgzRCIvPjxzdG9wIG9mZnNldD0iLjc1IiBzdG9wLWNvbG9yPSIjRkY2QTJCIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkYzRDJFIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibXJ0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkY4QThBIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNFMjNCM0IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzFFMUUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGcgY2xhc3M9Im0tcm9ja2V0Ij48ZyBjbGFzcz0ibS1mbGFtZSIgc3R5bGU9InRyYW5zZm9ybS1ib3g6ZmlsbC1ib3g7dHJhbnNmb3JtLW9yaWdpbjo1MCUgMCI+PHBhdGggZD0iTTQ5IDIwNiBDIDM2IDIyNiwgNDAgMjUyLCA0OSAyNzAgQyA1OCAyNTIsIDYyIDIyNiwgNDkgMjA2WiIgZmlsbD0idXJsKCNtcmYpIi8+PHBhdGggZD0iTTQ5IDIwOCBDIDQzIDIyMiwgNDUgMjM2LCA0OSAyNDQgQyA1MyAyMzYsIDU1IDIyMiwgNDkgMjA4WiIgZmlsbD0iI0ZGRkJFMCIvPjwvZz48cGF0aCBkPSJNMzggMTk2IGwtOCAxNCBoMTB6IE02MCAxOTYgbDggMTQgaC0xMHoiIGZpbGw9IiMxNzQ3RDEiLz48cmVjdCB4PSIzOCIgeT0iMTM0IiB3aWR0aD0iMjIiIGhlaWdodD0iNzAiIHJ4PSIxMSIgZmlsbD0idXJsKCNtcnQpIi8+PHJlY3QgeD0iMzgiIHk9IjE1MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+PHBhdGggZD0iTTQwIDIwMiBoMTggbC0zIDggaC0xMnoiIGZpbGw9IiMzQTNGNEYiLz48ZWxsaXBzZSBjeD0iNDUiIGN5PSIxNDYiIHJ4PSIzIiByeT0iOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjUiLz48ZyBjbGFzcz0ibS1mbGFtZSIgc3R5bGU9InRyYW5zZm9ybS1ib3g6ZmlsbC1ib3g7dHJhbnNmb3JtLW9yaWdpbjo1MCUgMCI+PHBhdGggZD0iTTE1MSAyMDYgQyAxMzggMjI2LCAxNDIgMjUyLCAxNTEgMjcwIEMgMTYwIDI1MiwgMTY0IDIyNiwgMTUxIDIwNloiIGZpbGw9InVybCgjbXJmKSIvPjxwYXRoIGQ9Ik0xNTEgMjA4IEMgMTQ1IDIyMiwgMTQ3IDIzNiwgMTUxIDI0NCBDIDE1NSAyMzYsIDE1NyAyMjIsIDE1MSAyMDhaIiBmaWxsPSIjRkZGQkUwIi8+PC9nPjxwYXRoIGQ9Ik0xNDAgMTk2IGwtOCAxNCBoMTB6IE0xNjIgMTk2IGw4IDE0IGgtMTB6IiBmaWxsPSIjMTc0N0QxIi8+PHJlY3QgeD0iMTQwIiB5PSIxMzQiIHdpZHRoPSIyMiIgaGVpZ2h0PSI3MCIgcng9IjExIiBmaWxsPSJ1cmwoI21ydCkiLz48cmVjdCB4PSIxNDAiIHk9IjE1MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+PHBhdGggZD0iTTE0MiAyMDIgaDE4IGwtMyA4IGgtMTJ6IiBmaWxsPSIjM0EzRjRGIi8+PGVsbGlwc2UgY3g9IjE0NyIgY3k9IjE0NiIgcng9IjMiIHJ5PSI4IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNSIvPjwvZz4KPHJlY3QgeD0iNzQiIHk9IjIwMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjI2IiByeD0iOCIgZmlsbD0iIzBCMUIzRiIvPjxyZWN0IHg9IjEwNiIgeT0iMjAwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjYiIHJ4PSI4IiBmaWxsPSIjMEIxQjNGIi8+CjxwYXRoIGQ9Ik00OCAxNzhjMC0yNiAyMy00MCA1Mi00MHM1MiAxNCA1MiA0MHYyMmMwIDgtNiAxNC0xNCAxNEg2MmMtOCAwLTE0LTYtMTQtMTR6IiBmaWxsPSJ1cmwoI21ycykiLz4KPHBhdGggZD0iTTg0IDE0MGwxNiAyMCAxNi0yMCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMDAgMTYwdjUwIiBzdHJva2U9IiMwRjJFOEYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjQ1Ii8+CjxyZWN0IHg9IjExOCIgeT0iMTY2IiB3aWR0aD0iMjIiIGhlaWdodD0iMTUiIHJ4PSIzIiBmaWxsPSIjRkZDODNEIi8+PHJlY3QgeD0iMTIyIiB5PSIxNzAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjNEEzNjAwIiBvcGFjaXR5PSIuNiIvPgo8ZyBjbGFzcz0ibS1hcm0iIHN0eWxlPSJ0cmFuc2Zvcm0tYm94OnZpZXctYm94O3RyYW5zZm9ybS1vcmlnaW46MTUwcHggMTY4cHgiPjxwYXRoIGQ9Ik0xNTAgMTY4YzEyIDQgMTggMTQgMTYgMjYiIHN0cm9rZT0iIzFGNUJGRiIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMTY2IiBjeT0iMTk2IiByPSIxMCIgZmlsbD0iI2ZmZiIvPjwvZz4KPHBhdGggZD0iTTUwIDE2OGMtMTIgNC0xOCAxNC0xNiAyNiIgc3Ryb2tlPSIjMUY1QkZGIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjE5NiIgcj0iMTAiIGZpbGw9IiNmZmYiLz4KPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjgwIiByeD0iNjgiIHJ5PSI2MiIgZmlsbD0idXJsKCNtcmgpIi8+CjxwYXRoIGQ9Ik01OCAzMCBxNDIgLTI2IDg0IDAiIHN0cm9rZT0iI0ZGQzgzRCIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii45Ii8+CjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI4NiIgcng9IjUwIiByeT0iMzYiIGZpbGw9IiMwQjFCM0YiLz4KPGcgY2xhc3M9Im0tcHVwaWxzIj48ZWxsaXBzZSBjeD0iODAiIGN5PSI4NiIgcng9IjkiIHJ5PSIxMiIgZmlsbD0iIzYyQjZGRiIvPjxlbGxpcHNlIGN4PSIxMjAiIGN5PSI4NiIgcng9IjkiIHJ5PSIxMiIgZmlsbD0iIzYyQjZGRiIvPjxjaXJjbGUgY3g9IjgzIiBjeT0iODEiIHI9IjMuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjEyMyIgY3k9IjgxIiByPSIzLjIiIGZpbGw9IiNmZmYiLz48L2c+CjxyZWN0IGNsYXNzPSJtLWxpZHMiIHg9IjYwIiB5PSI2NiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjAiIGZpbGw9IiMwQjFCM0YiLz4KPHBhdGggZD0iTTg4IDEwNnExMiA5IDI0IDAiIHN0cm9rZT0iIzYyQjZGRiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KPGVsbGlwc2UgY3g9IjY0IiBjeT0iMTAyIiByeD0iNyIgcnk9IjQiIGZpbGw9IiNGRjhGQTMiIG9wYWNpdHk9Ii43Ii8+PGVsbGlwc2UgY3g9IjEzNiIgY3k9IjEwMiIgcng9IjciIHJ5PSI0IiBmaWxsPSIjRkY4RkEzIiBvcGFjaXR5PSIuNyIvPgo8ZWxsaXBzZSBjeD0iNzIiIGN5PSI0MCIgcng9IjE2IiByeT0iOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiIHRyYW5zZm9ybT0icm90YXRlKC0yMCA3MiA0MCkiLz4KPC9zdmc+" alt=""></div>
   </div>
 </section>
-<div class="seam" style="background:linear-gradient(#FFDCE8,#FFF6EA)"><span>Tokyo <svg width="18" height="10" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Toronto</span></div>
+<div class="seam" style="background:linear-gradient(#BFEAFA,#F5F7FB)"></div>
 
 <!-- ======================= 02 TORONTO · KALENDER ======================= -->
 <section id="kalender" class="sec">
-  <div class="fx" data-fx="leaf"></div>
-  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#C98C5E" opacity=".55"><rect x="980" y="150" width="40" height="110"/><rect x="1030" y="120" width="34" height="140"/><rect x="1240" y="140" width="46" height="120"/><rect x="1300" y="160" width="36" height="100"/><rect x="930" y="170" width="40" height="90"/></g>
-    <g fill="#8A4B22"><rect x="1150" y="40" width="10" height="220"/><path d="M1143 128h24l-4 10h-16Z"/><ellipse cx="1155" cy="120" rx="18" ry="9"/><rect x="1153" y="6" width="4" height="36"/></g>
-    <rect x="0" y="214" width="1440" height="18" fill="#9CC3D9" opacity=".7"/>
-    <path d="M0 232 Q360 214 720 230 T1440 226 V260 H0Z" fill="#B65A1B"/>
-    <g><rect x="120" y="150" width="10" height="80" fill="#5A2E0E"/><circle cx="125" cy="140" r="44" fill="#F28C28"/><circle cx="96" cy="160" r="28" fill="#F7B32B"/><circle cx="158" cy="158" r="30" fill="#D9541A"/></g>
-    <g><rect x="300" y="170" width="8" height="60" fill="#5A2E0E"/><circle cx="304" cy="160" r="32" fill="#E9661C"/><circle cx="282" cy="174" r="20" fill="#F7B32B"/></g>
-    <g fill="#2F5233"><path d="M420 230l22-80 22 80Z"/><path d="M455 230l18-64 18 64Z"/></g>
-  </svg></div>
+  <div class="fx" data-fx="rain"></div>
+  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#B8C2D6"><rect x="760" y="150" width="60" height="110"/><rect x="830" y="170" width="44" height="90"/><rect x="1330" y="160" width="50" height="100"/></g>
+<g fill="none" stroke="#8A95AD" stroke-width="5"><circle cx="1000" cy="150" r="78"/></g><g stroke="#8A95AD" stroke-width="2"><path d="M1000 72V228M922 150H1078M945 95l110 110M1055 95L945 205"/></g><path d="M990 228h20l14 32h-48Z" fill="#8A95AD"/>
+<g fill="#4A5570"><rect x="1150" y="70" width="64" height="190"/><path d="M1146 70h72l-36 -48Z"/><rect x="1176" y="6" width="12" height="20"/></g>
+<circle cx="1182" cy="110" r="22" fill="#F4E9C8"/><g stroke="#1B2233" stroke-width="3" stroke-linecap="round"><path d="M1182 110v-14M1182 110l10 6"/></g>
+<rect x="0" y="214" width="1440" height="16" fill="#9FB0C9"/>
+<path d="M0 230 Q360 220 720 228 T1440 224 V260 H0Z" fill="#6B7894"/>
+<g><rect x="260" y="186" width="120" height="44" rx="8" fill="#C8102E"/><rect x="268" y="194" width="104" height="12" fill="#F4E9C8" opacity=".85"/><rect x="268" y="212" width="104" height="10" fill="#F4E9C8" opacity=".6"/><circle cx="290" cy="232" r="9" fill="#1B2233"/><circle cx="352" cy="232" r="9" fill="#1B2233"/></g>
+<g stroke="#1B2233" stroke-width="4"><path d="M120 230V160M520 230V160"/></g><circle cx="120" cy="156" r="8" fill="#FFE38A"/><circle cx="520" cy="156" r="8" fill="#FFE38A"/></svg></div>
   <div class="wrap">
     <div class="reveal">
-      <span class="chip"><span class="num">02</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Toronto, Kanada · Musim Gugur</span>
+      <span class="chip"><span class="num">02</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>London, Inggris · Musim Semi</span>
       <h2 class="title">Jadwal <em>training</em> bulan ini</h2>
       <p class="lead">Pantau jadwal training dan informasi kegiatan berikutnya di sini. Catat tanggalnya, siapkan dirimu, dan jangan sampai ketinggalan!</p>
       <div class="next" id="next"></div>
@@ -351,25 +394,24 @@ body.embed section{display:none}body.embed section.show{display:block}
     <div class="cal card reveal d1" id="cal"></div>
   </div>
 </section>
-<div class="seam" style="background:linear-gradient(#FFDDB8,#EEF8FF)"><span>Toronto <svg width="18" height="10" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Swiss Alps</span></div>
+<div class="seam" style="background:linear-gradient(#DCE2EE,#FFFAEE)"></div>
 
 <!-- ======================= 03 SWISS · COMPETENCY ======================= -->
 <section id="tools" class="sec">
-  <div class="fx" data-fx="snow"></div>
-  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M-20 260 L260 70 L520 260Z" fill="#8FB7CF"/><path d="M220 98 L260 70 L300 98 L280 92 L260 104 L240 92Z" fill="#fff"/>
-    <path d="M380 260 L720 30 L1060 260Z" fill="#6E9DB9"/><path d="M670 64 L720 30 L770 64 L748 58 L730 72 L712 58 L694 72Z" fill="#fff"/>
-    <path d="M900 260 L1200 80 L1500 260Z" fill="#8FB7CF"/><path d="M1160 104 L1200 80 L1240 104 L1222 98 L1200 110 L1180 98Z" fill="#fff"/>
-    <g stroke="#0B2A40" stroke-width="3"><path d="M720 30V4"/><path d="M260 70V48"/><path d="M1200 80V58"/></g>
-    <path d="M720 4h22l-6 6 6 6h-22Z" fill="#E23B3B"/><path d="M260 48h18l-5 5 5 5h-18Z" fill="#F2A900"/><path d="M1200 58h18l-5 5 5 5h-18Z" fill="#2FB36B"/>
-    <path d="M0 226 Q360 206 720 222 T1440 214 V260 H0Z" fill="#fff"/>
-    <g><rect x="1290" y="196" width="70" height="40" fill="#8A4B22"/><path d="M1282 198 L1325 168 L1368 198Z" fill="#fff"/><rect x="1314" y="212" width="14" height="24" fill="#F2A900"/></g>
-  </svg></div>
+  <div class="fx" data-fx="dust"></div>
+  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="300" cy="96" r="54" fill="#FFE7A3" opacity=".9"/>
+<path d="M0 200 Q200 150 420 186 T860 176 T1440 180 V260 H0Z" fill="#EDD08C"/>
+<g fill="#7A6A4C"><path d="M1060 260 L1066 140 L1074 140 L1078 90 L1084 90 L1088 44 L1092 44 L1096 90 L1102 90 L1106 140 L1114 140 L1120 260Z"/>
+<rect x="960" y="170" width="40" height="90"/><rect x="1010" y="140" width="34" height="120"/><rect x="1150" y="150" width="40" height="110"/><rect x="1200" y="180" width="46" height="80"/></g>
+<g stroke="#2E2410" stroke-width="3"><path d="M1090 44V22"/></g><path d="M1090 22h20l-5 5 5 5h-20Z" fill="#C8102E"/>
+
+<path d="M0 226 Q320 196 640 222 T1440 214 V260 H0Z" fill="#D9B160"/><path d="M0 246 Q480 228 960 244 T1440 240 V260 H0Z" fill="#C79A45"/>
+<g fill="#7A5A2A"><path d="M560 218 q10 -24 26 -18 q10 -16 22 0 l4 18 h-6 l-2 -12 l-14 2 l-2 10 h-6 l-2 -10 q-10 0 -14 10Z"/></g></svg></div>
   <div class="wrap">
     <div class="head reveal">
-      <span class="chip"><span class="num">03</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Pegunungan Alpen, Swiss · Musim Dingin</span>
+      <span class="chip"><span class="num">03</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Dubai, Uni Emirat Arab · Musim Dingin</span>
       <h2 class="title">Competency Hub <em>AsiaGroup</em></h2>
-      <p class="lead">Naik level selangkah demi selangkah. Kenali level kompetensimu, sepakati dengan atasan, lalu susun rencana pengembangan yang terhubung ke Learning Center.</p>
+      <p class="lead">Naik level selangkah demi selangkah, setinggi Burj Khalifa. Kenali level kompetensimu, sepakati dengan atasan, lalu susun rencana pengembangan yang terhubung ke Learning Center.</p>
     </div>
     <div class="doors">
       <a class="door d-blue reveal" href="https://asiatopjaya.sharepoint.com/sites/ASIATOPLEARNINGCENTER/SitePages/Competency-Hub-Asiatop.aspx?env=WebView" target="_top"><small>LOGIN</small><b>Karyawan<br>Baru</b><span class="go">Masuk →</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMCAtNiAyMjAgMjM4IiBjbGFzcz0icm9ibyBiYXJ1IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ4YmFydWgiIGN4PSIuMzgiIGN5PSIuMyIgcj0iLjgiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iLjciIHN0b3AtY29sb3I9IiNFRUYzRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDM0QyRjIiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ieGJhcnVzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM0U4QkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc0N0QxIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InhiYXJ1c3VpdCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJBM0I2MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMUMzNiIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJ4YmFydWRvbWUiPjxwYXRoIGQ9Ik00MCA2MEM0MiAxNCAxNTggMTQgMTYwIDYwYy0zNC0xMC04Ni0xMC0xMjAgMHoiLz48L2NsaXBQYXRoPjwvZGVmcz48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMjI1IiByeD0iNTIiIHJ5PSI2IiBmaWxsPSIjMEUyNTQ3IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSI3NSIgeT0iMTk4IiB3aWR0aD0iMTkiIGhlaWdodD0iMjUiIHJ4PSI4IiBmaWxsPSIjMEIxQjNGIi8+PHJlY3QgeD0iMTA2IiB5PSIxOTgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIyNSIgcng9IjgiIGZpbGw9IiMwQjFCM0YiLz48cGF0aCBkPSJNNTAgMTc4YzAtMjUgMjItMzggNTAtMzhzNTAgMTMgNTAgMzh2MjBjMCA4LTYgMTQtMTQgMTRINjRjLTggMC0xNC02LTE0LTE0eiIgZmlsbD0idXJsKCN4YmFydXMpIi8+PHBhdGggZD0iTTg1IDE0MWwxNSAxOSAxNS0xOSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjExNyIgeT0iMTY3IiB3aWR0aD0iMjEiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjRkZDODNEIi8+PHBhdGggZD0iTTE0OSAxNjhjMTMtMiAyMS0xMiAyMi0yNiIgc3Ryb2tlPSIjMUY1QkZGIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIxNzEiIGN5PSIxNDAiIHI9IjEwIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTUxIDE2OGMtMTIgNC0xNyAxNC0xNSAyNiIgc3Ryb2tlPSIjMUY1QkZGIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIzNiIgY3k9IjE5NiIgcj0iMTAiIGZpbGw9IiNmZmYiLz48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iODYiIHJ4PSI2NiIgcnk9IjYwIiBmaWxsPSJ1cmwoI3hiYXJ1aCkiLz48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iOTIiIHJ4PSI0OSIgcnk9IjM1IiBmaWxsPSIjMEIxQjNGIi8+PGcgY2xhc3M9ImV5ZXMiPjxlbGxpcHNlIGN4PSI4MSIgY3k9IjkxIiByeD0iOSIgcnk9IjEyIiBmaWxsPSIjNjJCNkZGIi8+PGVsbGlwc2UgY3g9IjExOSIgY3k9IjkxIiByeD0iOSIgcnk9IjEyIiBmaWxsPSIjNjJCNkZGIi8+PGNpcmNsZSBjeD0iODQiIGN5PSI4NiIgcj0iMy4yIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTIyIiBjeT0iODYiIHI9IjMuMiIgZmlsbD0iI2ZmZiIvPjwvZz48cGF0aCBkPSJNODkgMTEwcTExIDggMjIgMCIgc3Ryb2tlPSIjNjJCNkZGIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxlbGxpcHNlIGN4PSI2MiIgY3k9IjEwNiIgcng9IjciIHJ5PSI0IiBmaWxsPSIjRkY4RkEzIiBvcGFjaXR5PSIuNyIvPjxlbGxpcHNlIGN4PSIxMzgiIGN5PSIxMDYiIHJ4PSI3IiByeT0iNCIgZmlsbD0iI0ZGOEZBMyIgb3BhY2l0eT0iLjciLz48ZyBjbGlwLXBhdGg9InVybCgjeGJhcnVkb21lKSI+PHJlY3QgeD0iMzAiIHk9IjAiIHdpZHRoPSI0NCIgaGVpZ2h0PSI4MCIgZmlsbD0iI0UyM0IzQiIvPjxyZWN0IHg9Ijc0IiB5PSIwIiB3aWR0aD0iMjgiIGhlaWdodD0iODAiIGZpbGw9IiMxNTkyNEEiLz48cmVjdCB4PSIxMDIiIHk9IjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSI4MCIgZmlsbD0iI0ZGQzgzRCIvPjxyZWN0IHg9IjEzMiIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjgwIiBmaWxsPSIjRTIzQjNCIi8+PHBhdGggZD0iTTc0IDAgVjgwIE0xMDIgMCBWODAgTTEzMiAwIFY4MCIgc3Ryb2tlPSIjMEIxQjNGIiBzdHJva2Utb3BhY2l0eT0iLjE4IiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PHBhdGggZD0iTTQ0IDU2YzM2LTkgODQtOSAxMTQgMCAxNiA0IDMwIDEyIDM2IDIyLTM0LTEyLTEwMC0xNC0xNTYtOC00LTQtMi0xMSA2LTE0eiIgZmlsbD0iIzFGNUJGRiIvPjxyZWN0IHg9Ijk3IiB5PSIxMCIgd2lkdGg9IjYiIGhlaWdodD0iMTQiIHJ4PSIyIiBmaWxsPSIjRkZDODNEIi8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMjQiIHI9IjYiIGZpbGw9IiMxRjVCRkYiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSI5IiByPSI1IiBmaWxsPSIjRTIzQjNCIi8+PGcgY2xhc3M9InByb3AiPjxwYXRoIGQ9Ik0xMDAgOSBDIDc2IDIgNTAgMiAzOCA3IEMgNTAgMTIgNzYgMTMgMTAwIDlaIiBmaWxsPSIjMTQyNDRBIi8+PHBhdGggZD0iTTEwMCA5IEMgMTI0IDE2IDE1MCAxNiAxNjIgMTEgQyAxNTAgNiAxMjQgNSAxMDAgOVoiIGZpbGw9IiMxNDI0NEEiLz48L2c+PC9zdmc+" alt=""></a>
@@ -383,20 +425,18 @@ body.embed section{display:none}body.embed section.show{display:block}
     </div>
   </div>
 </section>
-<div class="seam" style="background:linear-gradient(#C9E8F7,#F1FBF4)"><span>Swiss Alps <svg width="18" height="10" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Jakarta</span></div>
+<div class="seam" style="background:linear-gradient(#F3DEAA,#F2F5FF)"></div>
 
 <!-- ======================= 04 JAKARTA · KARYAWAN BARU ======================= -->
 <section id="welcome" class="sec">
   <div class="plane"><div class="flag">Selamat Datang di Keluarga ASIATOP!</div><div class="rope"></div>
-    <svg width="170" viewBox="0 0 260 90" aria-hidden="true"><path d="M40 18 L58 18 L80 44 L44 44 Z" fill="#178F4E"/><path d="M30 40 Q30 34 40 34 L210 34 Q250 36 256 50 Q250 62 214 64 L44 64 Q30 64 30 56 Z" fill="#fff"/><path d="M44 56 L230 56 Q244 56 250 52 L250 57 Q240 64 214 64 L44 64 Q34 64 31 58Z" fill="#178F4E"/><path d="M232 40 Q246 41 250 48 L234 48 Q228 46 232 40Z" fill="#0D3320"/><path d="M110 54 L150 54 L120 86 L100 86 Z" fill="#DCE4F2"/></svg></div>
-  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#9FD4B4" opacity=".7"><rect x="820" y="140" width="50" height="120"/><rect x="880" y="110" width="40" height="150"/><rect x="1260" y="130" width="54" height="130"/><rect x="1320" y="160" width="40" height="100"/><rect x="760" y="170" width="44" height="90"/></g>
-    <g><rect x="1040" y="200" width="120" height="30" fill="#5E7F6B"/><path d="M1086 200 L1092 40 L1108 40 L1114 200Z" fill="#E9EFEA"/><path d="M1084 52h32l-6 -10h-20Z" fill="#E9EFEA"/><path d="M1100 8 Q1112 22 1104 34 L1096 34 Q1088 22 1100 8Z" fill="#F2B90F"/></g>
-    <path d="M0 226 Q360 206 720 222 T1440 214 V260 H0Z" fill="#3BAA6A"/>
-    <g fill="none" stroke="#6B4A2B" stroke-width="7" stroke-linecap="round"><path d="M120 236 Q128 180 150 140"/><path d="M300 236 Q290 190 270 160"/></g>
-    <g fill="#1E8A4C"><path d="M150 140 q-40 -10 -70 14 q34 -4 70 -14Z"/><path d="M150 140 q40 -18 74 2 q-38 -2 -74 -2Z"/><path d="M150 140 q-14 -36 -44 -46 q22 22 44 46Z"/><path d="M150 140 q20 -34 54 -36 q-30 16 -54 36Z"/>
-    <path d="M270 160 q-36 -14 -64 8 q32 -2 64 -8Z"/><path d="M270 160 q36 -16 66 4 q-34 -4 -66 -4Z"/><path d="M270 160 q-6 -34 -34 -48 q18 22 34 48Z"/></g>
-  </svg></div>
+    <svg width="170" viewBox="0 0 260 90" aria-hidden="true"><path d="M40 18 L58 18 L80 44 L44 44 Z" fill="#1F5BFF"/><path d="M30 40 Q30 34 40 34 L210 34 Q250 36 256 50 Q250 62 214 64 L44 64 Q30 64 30 56 Z" fill="#fff"/><path d="M44 56 L230 56 Q244 56 250 52 L250 57 Q240 64 214 64 L44 64 Q34 64 31 58Z" fill="#1F5BFF"/><path d="M232 40 Q246 41 250 48 L234 48 Q228 46 232 40Z" fill="#0D3320"/><path d="M110 54 L150 54 L120 86 L100 86 Z" fill="#DCE4F2"/></svg></div>
+  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#B9C9F5"><rect x="760" y="130" width="50" height="130"/><rect x="820" y="96" width="40" height="164"/><rect x="1260" y="120" width="54" height="140"/><rect x="1320" y="150" width="40" height="110"/><rect x="700" y="160" width="44" height="100"/><rect x="1200" y="160" width="44" height="100"/></g>
+<g><rect x="1040" y="200" width="120" height="30" fill="#7D8FB8"/><path d="M1086 200 L1092 40 L1108 40 L1114 200Z" fill="#F4F6FB"/><path d="M1084 52h32l-6 -10h-20Z" fill="#F4F6FB"/><path d="M1100 8 Q1112 22 1104 34 L1096 34 Q1088 22 1100 8Z" fill="#F2B90F"/></g>
+<path d="M0 226 Q360 206 720 222 T1440 214 V260 H0Z" fill="#9DB4EE"/>
+<g fill="none" stroke="#3A4A75" stroke-width="7" stroke-linecap="round"><path d="M120 236 Q128 180 150 140"/><path d="M300 236 Q290 190 270 160"/></g>
+<g fill="#3A4A75"><path d="M150 140 q-40 -10 -70 14 q34 -4 70 -14Z"/><path d="M150 140 q40 -18 74 2 q-38 -2 -74 -2Z"/><path d="M150 140 q-14 -36 -44 -46 q22 22 44 46Z"/><path d="M150 140 q20 -34 54 -36 q-30 16 -54 36Z"/>
+<path d="M270 160 q-36 -14 -64 8 q32 -2 64 -8Z"/><path d="M270 160 q36 -16 66 4 q-34 -4 -66 -4Z"/><path d="M270 160 q-6 -34 -34 -48 q18 22 34 48Z"/></g></svg></div>
   <div class="wrap" style="margin-top:40px">
     <div class="lanyard-stage reveal">
       <div class="lanyard"><div class="strap"><span>ASIATOP</span><span>ASIATOP</span></div><div class="clip"></div><div class="ring"></div>
@@ -404,26 +444,24 @@ body.embed section{display:none}body.embed section.show{display:block}
       </div>
     </div>
     <div>
-      <div class="reveal"><span class="chip"><span class="num">04</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Jakarta, Indonesia · Musim Tropis</span></div>
+      <div class="reveal"><span class="chip"><span class="num">04</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Jakarta, Indonesia · Musim Kemarau</span></div>
       <h2 class="title reveal d1">Kartu namamu sudah siap. <em>Selamat bergabung!</em></h2>
       <p class="lead reveal d2">Inilah rumah kita. Situs ini bebas kamu jelajahi untuk mengenal profil perusahaan, program perusahaan, dan budaya kerja kita. Mulai dari dua langkah ini:</p>
       <div class="onb">
-        <a class="card reveal d2" href="#orientasi" target="_top"><span class="tag">KHUSUS TIM BARU</span><span class="ic" style="background:#178F4E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></svg></span><b>Orientasi Karyawan Baru Asiatop</b><p>Info jadwal dan materi training onboarding untuk anggota tim baru.</p><span class="more">Lihat info orientasi →</span></a>
+        <a class="card reveal d2" href="#orientasi" target="_top"><span class="tag">KHUSUS TIM BARU</span><span class="ic" style="background:#1F5BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></svg></span><b>Orientasi Karyawan Baru Asiatop</b><p>Info jadwal dan materi training onboarding untuk anggota tim baru.</p><span class="more">Lihat info orientasi →</span></a>
         <a class="card reveal d3" href="#feedback" target="_top"><span class="ic" style="background:#F2A900"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-6.4A8 8 0 1121 12z"/></svg></span><b>Feedback Website Onboarding</b><p>Ceritakan pengalaman onboarding-mu supaya kami bisa terus memperbaikinya.</p><span class="more">Isi feedback →</span></a>
       </div>
     </div>
   </div>
 </section>
-<div class="seam" style="background:linear-gradient(#CDEFD9,#2A1C50)"><span>Jakarta <svg width="18" height="10" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Paris</span></div>
+<div class="seam" style="background:linear-gradient(#D3DEFF,#2A1C50)"></div>
 
 <!-- ======================= 05 PARIS · GALERI ======================= -->
 <section id="galeri" class="sec">
-  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="300" cy="176" r="66" fill="#FFC66B" opacity=".85"/>
-    <g fill="#1A1033"><path d="M1196 6h8l40 180 20 50h-30l-14-40h-50l-14 40h-30l20-50Z"/><rect x="1168" y="120" width="64" height="10"/><rect x="1180" y="70" width="40" height="8"/></g>
-    <path d="M0 220 Q360 200 720 216 T1440 210 V260 H0Z" fill="#5B3F9E"/>
-    <g stroke="#9B7BE0" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M0 250 L180 226"/><path d="M120 258 L360 228"/><path d="M300 260 L560 230"/><path d="M500 260 L760 232"/><path d="M700 260 L960 232"/><path d="M900 260 L1140 232"/><path d="M1100 260 L1340 234"/><path d="M1280 260 L1440 240"/></g>
-  </svg></div>
+  <div class="scene"><svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="300" cy="176" r="66" fill="#FFC66B" opacity=".85"/>
+<g fill="#1A1033"><path d="M1196 4h8l6 40h-20Z"/><path d="M1188 44h24l14 76h-52Z"/><rect x="1166" y="116" width="68" height="10"/><path d="M1174 126h52l34 108h-28l-16-46h-32l-16 46h-28Z"/><rect x="1180" y="66" width="40" height="6"/></g>
+<path d="M0 220 Q360 200 720 216 T1440 210 V260 H0Z" fill="#5B3F9E"/>
+<g stroke="#9B7BE0" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M0 250 L180 226"/><path d="M120 258 L360 228"/><path d="M300 260 L560 230"/><path d="M500 260 L760 232"/><path d="M700 260 L960 232"/><path d="M900 260 L1140 232"/><path d="M1100 260 L1340 234"/><path d="M1280 260 L1440 240"/></g></svg></div>
   <div class="wrap">
     <div class="ghead">
       <div class="reveal"><span class="chip"><span class="num">05</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Paris, Prancis · Musim Panas</span>
@@ -438,11 +476,11 @@ body.embed section{display:none}body.embed section.show{display:block}
   </div>
   <div class="lb" id="lb"><button aria-label="Tutup">×</button><img alt=""></div>
 </section>
-<div class="seam" style="background:linear-gradient(#3F2C78,#0B2236)"><span>Paris <svg width="18" height="10" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Reykjavik</span></div>
+<div class="seam" style="background:linear-gradient(#3F2C78,#0B2236)"></div>
 
 <!-- ======================= 06 ISLANDIA · KONTAK ======================= -->
 <section id="kontak" class="sec">
-  <div class="aurora"><b style="left:-10%;top:10%;background:#2BE3A0"></b><b style="left:30%;top:0;background:#3FB8FF;animation-delay:-4s"></b><b style="left:55%;top:18%;background:#A57BFF;animation-delay:-8s"></b></div>
+  <div class="aurora"><b style="left:-16%;top:4%;background:linear-gradient(90deg,#2BE3A0,#3FFFD0)"></b><b style="left:18%;top:-6%;background:linear-gradient(90deg,#3FB8FF,#2BE3A0);animation-delay:-5s,-6s"></b><b style="left:46%;top:10%;background:linear-gradient(90deg,#A57BFF,#FF7BD5);animation-delay:-9s,-12s;opacity:.55"></b><b style="left:60%;top:-4%;background:linear-gradient(90deg,#2BE3A0,#A57BFF);animation-delay:-3s,-2s"></b><div class="cur"></div></div><div class="lake"></div>
   <div class="stars" id="stars2" style="opacity:.6"></div>
   <div class="scene" style="height:240px;bottom:84px"><svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M-20 240 L240 90 L420 170 L620 60 L860 200 L1080 80 L1280 160 L1460 100 V240Z" fill="#0F2E44"/>
@@ -575,40 +613,54 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 ['stars','stars2'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let h='';for(let i=0;i<90;i++){const s=Math.random()<.7?2:3;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(.3+Math.random()*.7).toFixed(2)};animation-delay:-${(Math.random()*3).toFixed(1)}s"></i>`}el.innerHTML=h;});
 
 /* ====== partikel musim (selalu di belakang teks) ====== */
-const FX={petal:['#FFB6CC','#FF9EBB','#FFD3E0'],leaf:['#F28C28','#D9541A','#F7B32B'],snow:['#fff','#fff','#e8f6ff']};
-document.querySelectorAll('.fx').forEach(el=>{const t=el.dataset.fx,c=FX[t];let h='';for(let i=0;i<18;i++){const sz=t==='snow'?4+Math.random()*5:8+Math.random()*8;
-  const shape=t==='snow'?'border-radius:50%':t==='petal'?'border-radius:80% 0 80% 0':'border-radius:0 70% 0 70%';
-  h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;background:${c[i%3]};${shape};animation-duration:${(9+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s;--dx:${(Math.random()*160-80).toFixed(0)}px;opacity:${t==='snow'?.9:.7}"></i>`}el.innerHTML=h;});
+const FX={rain:['#8FA3C4','#A9B8D2','#7F93B5'],dust:['#E2B23C','#F3D27A','#C99A2E'],snow:['#fff','#fff','#e8f6ff']};
+document.querySelectorAll('.fx').forEach(el=>{const t=el.dataset.fx,c=FX[t];let h='';for(let i=0;i<18;i++){const sz=t==='dust'?3+Math.random()*4:4+Math.random()*5;
+  const shape=t==='rain'?'':'border-radius:50%';
+  h+=`<i class="${t}" style="left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;background:${c[i%3]};${shape};animation-duration:${(9+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s;--dx:${(Math.random()*160-80).toFixed(0)}px;opacity:${t==='snow'?.9:.7}"></i>`}el.innerHTML=h;});
 
-/* ====== globe dunia (peta asli) ====== */
+/* ====== globe dunia (peta asli) — saat diam menyorot kota-kota di Indonesia ====== */
 const cv=document.getElementById('globe'),ctx=cv.getContext('2d');
 const land=topojson.feature(WORLD,WORLD.objects.countries),borders=topojson.mesh(WORLD,WORLD.objects.countries,(a,b)=>a!==b);
 const proj=d3.geoOrthographic().clipAngle(90),path=d3.geoPath(proj,ctx),grat=d3.geoGraticule10();
-let rot=[-100,-12],target=null,size=0;
-function fit(){const r=cv.parentNode.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);size=r.width;cv.width=size*dpr;cv.height=size*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);proj.translate([size/2,size/2]).scale(size/2-2);}
-function draw(){ctx.clearRect(0,0,size,size);proj.rotate(rot);
-  const g=ctx.createRadialGradient(size*.38,size*.32,size*.05,size/2,size/2,size/2);g.addColorStop(0,'#5BA8FF');g.addColorStop(.6,'#1F5BFF');g.addColorStop(1,'#0B2E8F');
+const CITIES=[[98.67,3.59,'Medan','ASW Foods'],[101.45,.51,'Pekanbaru'],[106.85,-6.21,'Jakarta','Asiatop · Head Office'],[107.61,-6.91,'Bandung'],[112.75,-7.25,'Surabaya'],[112.9,-7.64,'Pasuruan','Inafood'],[115.22,-8.65,'Denpasar'],[116.83,-1.24,'Balikpapan'],[119.42,-5.14,'Makassar'],[124.84,1.47,'Manado']];
+let rot=[-112,4],zoom=1,target=null,tzoom=1,size=0,ci=0,pingT=0,traveling=false;
+function fit(){const r=cv.parentNode.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);size=r.width;cv.width=size*dpr;cv.height=size*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+function draw(){ctx.clearRect(0,0,size,size);const R0=size/2/1.32;proj.translate([size/2,size/2]).scale(R0*zoom).rotate(rot);
+  const g=ctx.createRadialGradient(size*.4,size*.36,size*.05,size/2,size/2,R0*zoom);g.addColorStop(0,'#5BA8FF');g.addColorStop(.6,'#1F5BFF');g.addColorStop(1,'#0B2E8F');
   ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=g;ctx.fill();
   ctx.beginPath();path(grat);ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=.7;ctx.stroke();
-  ctx.beginPath();path(land);ctx.fillStyle='#6CC24A';ctx.fill();
-  ctx.beginPath();path(borders);ctx.strokeStyle='rgba(20,70,20,.55)';ctx.lineWidth=.6;ctx.stroke();
-  const s=ctx.createRadialGradient(size*.3,size*.28,0,size/2,size/2,size/2);s.addColorStop(0,'rgba(255,255,255,.22)');s.addColorStop(.5,'rgba(255,255,255,0)');s.addColorStop(1,'rgba(0,10,40,.35)');
-  ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=s;ctx.fill();}
-function loop(){if(target){rot[0]+=(target[0]-rot[0])*.12;rot[1]+=(target[1]-rot[1])*.12;}else rot[0]+=.12;draw();requestAnimationFrame(loop);}
+  ctx.beginPath();path(land);ctx.fillStyle='#7CCB5B';ctx.fill();
+  ctx.beginPath();path(borders);ctx.strokeStyle='rgba(20,70,20,.5)';ctx.lineWidth=.6;ctx.stroke();
+  const s=ctx.createRadialGradient(size*.34,size*.3,0,size/2,size/2,R0*zoom);s.addColorStop(0,'rgba(255,255,255,.2)');s.addColorStop(.55,'rgba(255,255,255,0)');s.addColorStop(1,'rgba(0,10,40,.35)');
+  ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=s;ctx.fill();
+  if(traveling)return;
+  const ctr=proj.invert([size/2,size/2]);
+  CITIES.forEach((c,i)=>{if(d3.geoDistance([c[0],c[1]],ctr)>1.45)return;const [x,y]=proj([c[0],c[1]]);const on=i===ci;
+    ctx.beginPath();ctx.arc(x,y,on?5:3,0,7);ctx.fillStyle=on?'#FFD34D':'rgba(255,255,255,.9)';ctx.fill();
+    if(on){const t=pingT;for(let k=0;k<2;k++){const r=6+((t+k*.5)%1)*26;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.strokeStyle=`rgba(255,211,77,${1-((t+k*.5)%1)})`;ctx.lineWidth=2;ctx.stroke();}
+      ctx.font='700 13px "Plus Jakarta Sans",sans-serif';const lab=c[2]+(c[3]?' · '+c[3]:'');const w=ctx.measureText(lab).width+18;
+      let lx=x+12,ly=y-30;if(lx+w>size-4)lx=x-12-w;ctx.fillStyle='rgba(255,255,255,.96)';ctx.beginPath();ctx.roundRect(lx,ly,w,24,12);ctx.fill();
+      ctx.fillStyle='#0B1B3F';ctx.fillText(lab,lx+9,ly+16.5);}});}
+let last=performance.now(),dwell=0;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;pingT=(pingT+dt*.9)%1;
+  if(target){rot[0]+=(target[0]-rot[0])*.12;rot[1]+=(target[1]-rot[1])*.12;zoom+=(tzoom-zoom)*.08;}
+  else{const c=CITIES[ci];const tr=[-c[0],-c[1]+2];rot[0]+=(tr[0]-rot[0])*.035;rot[1]+=(tr[1]-rot[1])*.035;zoom+=(1.28-zoom)*.03;
+    dwell+=dt;if(dwell>1.6){dwell=0;ci=(ci+1)%CITIES.length;pingT=0;}}
+  draw();requestAnimationFrame(loop);}
 fit();window.addEventListener('resize',fit);requestAnimationFrame(loop);
 
-/* ====== zoom "wush" ke bumi ====== */
+/* ====== zoom ke bumi + menembus awan (woosh) ====== */
 const cover=document.getElementById('cover'),warp=document.getElementById('warp');
-const WARPC={lms:'#FFE3EC',kalender:'#FFE9CF',tools:'#E3F4FF',welcome:'#DDF5E5',galeri:'#3F2C78',kontak:'#0B2236'};
-const GEO={lms:[-139,-36],kalender:[79,-44],tools:[-8,-46],welcome:[-107,6],galeri:[-2,-49],kontak:[22,-64]};
+const WARPC={lms:'#E6F7FF',kalender:'#F5F7FB',tools:'#FFFAEE',welcome:'#F2F5FF',galeri:'#3F2C78',kontak:'#0B2236'};
+const GEO={lms:[122,-37],kalender:[.13,-51.5],tools:[-55.27,-25.2],welcome:[-106.85,6.2],galeri:[-2.35,-48.86],kontak:[21.9,-64.1]};
 let busy=false;
 function travel(id){if(busy)return;const t=document.getElementById(id);if(!t)return;
   if(window.scrollY>innerHeight*.5){t.scrollIntoView({behavior:'smooth'});return;}
-  busy=true;target=GEO[id];warp.style.setProperty('--wc',WARPC[id]);
-  setTimeout(()=>cover.classList.add('zoom'),250);
-  setTimeout(()=>warp.classList.add('on'),900);
-  setTimeout(()=>{window.scrollTo({top:t.offsetTop,behavior:'instant'});cover.classList.remove('zoom');target=null;
-    setTimeout(()=>{warp.classList.remove('on');busy=false;},120);},1200);}
+  busy=true;traveling=true;target=GEO[id];tzoom=1;warp.style.setProperty('--wc',WARPC[id]);
+  setTimeout(()=>cover.classList.add('zoom'),380);
+  setTimeout(()=>{warp.classList.remove('out');warp.classList.add('on');},850);
+  setTimeout(()=>{window.scrollTo({top:t.offsetTop,behavior:'instant'});cover.classList.remove('zoom');target=null;traveling=false;warp.classList.add('out');},1300);
+  setTimeout(()=>{warp.classList.remove('on','out');busy=false;},2000);}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();travel(b.dataset.go);}));
 const atTop=()=>window.scrollY<10&&!document.body.classList.contains('embed');
 window.addEventListener('wheel',e=>{if(atTop()&&e.deltaY>0){e.preventDefault();travel('lms');}},{passive:false});
