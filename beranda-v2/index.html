@@ -198,7 +198,9 @@ body.top-level .fs-btn{display:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12px;font-weight:600;color:var(--mut)}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:4px}
 .lg-h{background:#C8102E}.lg-c{box-shadow:inset 0 0 0 1.5px rgba(200,16,46,.55)}.lg-t{background:#FBE3E7;position:relative}.lg-t::after{content:"";position:absolute;left:4px;bottom:2px;width:4px;height:4px;border-radius:50%;background:#C8102E}
-.hnotes{list-style:none;margin-top:12px;display:grid;gap:6px}
+.htog{margin-top:12px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:#C8102E;font:700 12.5px "Plus Jakarta Sans",sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer}
+.htog:hover{background:#FBEFF1}
+.hnotes{list-style:none;margin-top:10px;display:grid;gap:6px}
 .hnotes li{display:flex;gap:10px;align-items:center;font-size:13px;padding:8px 12px;border-radius:12px;background:#FBEFF1;color:#7A1020}
 .hnotes li b{flex:none;min-width:52px;color:#C8102E}.hnotes li.nc{background:#F6F7FA;color:var(--mut)}.cal-g .d.t{outline:2px solid var(--acc);outline-offset:-2px}
 .cal-g button.d{background:#FBE3E7;color:var(--acc);font-weight:800;cursor:pointer}
@@ -638,6 +640,7 @@ const LIBUR={'2026-01-01':'Tahun Baru 2026 Masehi','2026-01-16':'Isra Mikraj Nab
 '2027-01-01':'Tahun Baru 2027 Masehi','2027-01-05':'Isra Mikraj Nabi Muhammad SAW','2027-02-06':'Tahun Baru Imlek 2578 Kongzili','2027-03-08':'Hari Suci Nyepi','2027-03-10':'Idulfitri 1448 H','2027-03-11':'Idulfitri 1448 H','2027-03-26':'Wafat Yesus Kristus','2027-03-28':'Paskah','2027-05-01':'Hari Buruh Internasional','2027-05-06':'Kenaikan Yesus Kristus','2027-05-17':'Iduladha 1448 H','2027-05-20':'Hari Raya Waisak','2027-06-01':'Hari Lahir Pancasila','2027-06-06':'Tahun Baru Islam 1449 H','2027-08-15':'Maulid Nabi Muhammad SAW','2027-08-17':'Proklamasi Kemerdekaan','2027-12-25':'Hari Raya Natal','2027-12-26':'Isra Mikraj Nabi Muhammad SAW'};
 const CUTI={'2026-02-16':'Imlek','2026-03-18':'Nyepi','2026-03-20':'Idulfitri','2026-03-23':'Idulfitri','2026-03-24':'Idulfitri','2026-05-15':'Kenaikan Yesus Kristus','2026-05-28':'Iduladha','2026-12-24':'Natal',
 '2027-02-05':'Imlek','2027-03-09':'Idulfitri','2027-03-12':'Idulfitri','2027-03-15':'Idulfitri','2027-03-25':'Wafat Yesus Kristus','2027-05-18':'Iduladha','2027-05-19':'Waisak','2027-12-24':'Natal'};
+let SHOWH=false;
 const iso=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
 function renderCal(){
   const now=new Date();
@@ -659,11 +662,11 @@ function renderCal(){
   cal.innerHTML=`<div class="cal-h"><button data-nav="-1" aria-label="Bulan sebelumnya">‹</button><b>${BULAN[m]} ${y}</b><button data-nav="1" aria-label="Bulan berikutnya">›</button></div>
   <div class="cal-g">${['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map((d,i)=>`<span class="dw${i===0?' mg':''}">${d}</span>`).join('')}${c}</div>
   <div class="legend"><span><i class="lg-h"></i>Minggu &amp; libur nasional</span><span><i class="lg-c"></i>Cuti bersama</span><span><i class="lg-t"></i>Ada training</span></div>
-  ${notes.length?`<ul class="hnotes">${notes.join('')}</ul>`:''}
+  ${notes.length?`<button class="htog" data-htog aria-expanded="${SHOWH}">${SHOWH?'Sembunyikan':'Lihat'} hari libur bulan ini (${notes.length}) <span>${SHOWH?'▴':'▾'}</span></button>${SHOWH?`<ul class="hnotes">${notes.join('')}</ul>`:''}`:''}
   <div class="evl">${list.length?list.map(e=>{const d=new Date(e.date);return `<div class="ev${d<now?' past':''}"><div class="dd"><b>${d.getDate()}</b><small>${BLN[d.getMonth()]}</small></div><div><h4>${esc(e.title)}</h4><p>${jam(d)}${e.location?' · '+esc(e.location):''}${e.trainer?' · '+esc(e.trainer):''}</p></div></div>`}).join(''):'<div class="empty">Belum ada jadwal training di bulan ini.</div>'}</div>
   <a class="btn btn-acc" style="margin-top:18px" href="https://asiatopjaya.sharepoint.com/sites/ASIATOPLEARNINGCENTER/SitePages/LMS-Asiatop.aspx?env=WebView" target="_top">Lihat semua di LMS <span class="ar">→</span></a>`;
 }
-document.getElementById('cal').addEventListener('click',e=>{const n=e.target.closest('[data-nav]');const d=e.target.closest('button.d');
+document.getElementById('cal').addEventListener('click',e=>{if(e.target.closest('[data-htog]')){SHOWH=!SHOWH;renderCal();return;}const n=e.target.closest('[data-nav]');const d=e.target.closest('button.d');
   if(n){CM=new Date(CM.getFullYear(),CM.getMonth()+ +n.dataset.nav,1);SEL=null;renderCal();}
   else if(d){SEL=SEL===d.dataset.k?null:d.dataset.k;renderCal();}});
 
