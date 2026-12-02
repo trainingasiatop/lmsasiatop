@@ -109,6 +109,10 @@ h2.title em{font-style:normal;color:var(--acc)}
 .hero-c h1 span{display:block;font-size:.56em;font-weight:700;color:#FFE08A;margin-top:12px;letter-spacing:-.015em}
 .hero-c p{font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:rgba(255,255,255,.82);margin-top:16px}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.rot{display:flex;align-items:flex-start;gap:10px;line-height:1.5em;flex-wrap:wrap;margin-top:28px;font-size:clamp(18px,1.6vw,24px);font-weight:700;color:rgba(255,255,255,.85)}
+.rw{position:relative;display:inline-block;height:1.5em;min-width:12em;overflow:hidden;vertical-align:bottom}
+.rw a{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.5em;font-weight:800;color:var(--c);border-bottom:2px solid var(--c);transform:translateY(110%);opacity:0;transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .55s}
+.rw a.on{transform:none;opacity:1}.rw a.up{transform:translateY(-110%);opacity:0}
 .dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:26px}
 .dest a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12.5px;font-weight:700;line-height:1.2;transition:.2s}
 .dest a:hover{background:rgba(255,255,255,.18)}
@@ -367,14 +371,16 @@ body.embed section{display:none}body.embed section.show{display:block}
     <div class="hero-cta">
       <button class="btn btn-white" data-go="lms">Mulai Perjalanan <span class="ar">↓</span></button>
     </div>
-    <nav class="dest">
-      <a href="#lms" data-go="lms"><i style="background:#36C5E0"></i><span>LMS Asiatop<small>Explore kelas &amp; materi</small></span></a>
-      <a href="#kalender" data-go="kalender"><i style="background:#E8455A"></i><span>Kalender<small>Explore jadwal training</small></span></a>
-      <a href="#tools" data-go="tools"><i style="background:#E2B23C"></i><span>Competency<small>Explore level kompetensi</small></span></a>
-      <a href="#welcome" data-go="welcome"><i style="background:#5B8CFF"></i><span>Karyawan Baru<small>Explore orientasi</small></span></a>
-      <a href="#galeri" data-go="galeri"><i style="background:#B892FF"></i><span>Galeri<small>Explore momen budaya</small></span></a>
-      <a href="#kontak" data-go="kontak"><i style="background:#3FE0A8"></i><span>Kontak<small>Explore cara menghubungi</small></span></a>
-    </nav>
+    <div class="rot">Pelajari tentang
+      <span class="rw" id="rw">
+        <a href="#lms" data-go="lms" style="--c:#5FD4EE">LMS Asiatop</a>
+        <a href="#kalender" data-go="kalender" style="--c:#FF6B7E">Kalender Training</a>
+        <a href="#tools" data-go="tools" style="--c:#F2C14E">Competency</a>
+        <a href="#welcome" data-go="welcome" style="--c:#7FA6FF">Informasi Karyawan Baru</a>
+        <a href="#galeri" data-go="galeri" style="--c:#C9A7FF">Galeri Kegiatan</a>
+        <a href="#kontak" data-go="kontak" style="--c:#5FF0BE">Our Contact</a>
+      </span>
+    </div>
   </div>
   <div class="hint"><i></i>SCROLL</div>
 </section>
@@ -763,6 +769,10 @@ let ty=null;window.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{p
 window.addEventListener('touchmove',e=>{if(atTop()&&ty!==null&&ty-e.touches[0].clientY>30){e.preventDefault();ty=null;travel('lms');}},{passive:false});
 window.addEventListener('keydown',e=>{if(atTop()&&['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();travel('lms');}});
 
+/* ====== teks berganti (slide naik-turun) ====== */
+{const ws=[...document.querySelectorAll('#rw a')];let wi=0;ws[0].classList.add('on');
+ setInterval(()=>{const cur=ws[wi];cur.classList.remove('on');cur.classList.add('up');wi=(wi+1)%ws.length;const nx=ws[wi];nx.classList.remove('up');nx.classList.add('on');
+   setTimeout(()=>cur.classList.remove('up'),600);},2300);}
 /* ====== rel perjalanan ====== */
 const rail=document.getElementById('rail'),links=[...rail.children];
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-45% 0px -45% 0px'});
