@@ -336,6 +336,16 @@ body.embed section{display:none}body.embed section.show{display:block}
 }
 @media (max-width:600px){.power{grid-template-columns:repeat(3,minmax(0,1fr))}.feat,.onb,.doors,.dest{grid-template-columns:1fr 1fr}.onb{grid-template-columns:1fr}.flow-top{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.evpop{position:fixed;inset:0;z-index:200;background:rgba(11,27,63,.55);display:none;align-items:center;justify-content:center;padding:24px}.evpop.on{display:flex}
+.evbox{position:relative;background:#fff;border-radius:24px;max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:30px 30px 26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);font-family:inherit;color:#0F1B33}
+.evbox section+section{border-top:1px solid #E3E9F4;margin-top:22px;padding-top:22px}.evbox h3{font-size:22px;margin:10px 0 6px;line-height:1.25}.evbox h4{margin:16px 0 8px;font-size:15px}
+.evx{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid #E3E9F4;background:#fff;font-size:22px;cursor:pointer;line-height:1}
+.evtag{display:inline-block;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:#E8EFFF;color:#1F5BFF;margin-right:6px}.evtag.sdp{background:#FDE7EA;color:#C8102E}.evtag.open{background:#E3F7EC;color:#15803D}
+.evm{margin:0;color:#3B4A66;font-size:14.5px;line-height:1.6}.evd{margin:8px 0 0;color:#5B6B86;font-size:14px}
+.evq{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5}.evq b{display:block;margin-bottom:3px}.evq.ya{background:#E3F7EC;color:#14532D}.evq.tidak{background:#FDE7EA;color:#7F1D1D}
+.evps{margin:0;padding-left:22px;columns:2;column-gap:24px}.evps li{break-inside:avoid;padding:4px 0;font-size:14px}.evps small{display:block;color:#5B6B86;font-size:12px}
+@media(max-width:600px){.evps{columns:1}}
+.ev[data-ev]{cursor:pointer}.ev[data-ev]:hover{border-color:#1F5BFF}
 </style>
 </head>
 <body>
@@ -690,12 +700,20 @@ function renderCal(){
   <div class="cal-g">${['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map((d,i)=>`<span class="dw${i===0?' mg':''}">${d}</span>`).join('')}${c}</div>
   <div class="legend"><span><i class="lg-h"></i>Minggu &amp; libur nasional</span><span><i class="lg-c"></i>Cuti bersama</span><span><i class="lg-t"></i>Ada training</span></div>
   ${notes.length?`<button class="htog" data-htog aria-expanded="${SHOWH}">${SHOWH?'Sembunyikan':'Lihat'} hari libur bulan ini (${notes.length}) <span>${SHOWH?'▴':'▾'}</span></button>${SHOWH?`<ul class="hnotes">${notes.join('')}</ul>`:''}`:''}
-  <div class="evl">${list.length?list.map(e=>{const d=new Date(e.date);return `<div class="ev${d<now?' past':''}"><div class="dd"><b>${d.getDate()}</b><small>${BLN[d.getMonth()]}</small></div><div><h4>${esc(e.title)}</h4><p>${jam(d)}${e.location?' · '+esc(e.location):''}${e.trainer?' · '+esc(e.trainer):''}</p></div></div>`}).join(''):'<div class="empty">Belum ada jadwal training di bulan ini.</div>'}</div>
+  <div class="evl">${list.length?list.map(e=>{const d=new Date(e.date);return `<div class="ev${d<now?' past':''}" data-ev="${EVENTS.indexOf(e)}" role="button" tabindex="0" title="Lihat peserta & detail"><div class="dd"><b>${d.getDate()}</b><small>${BLN[d.getMonth()]}</small></div><div><h4>${esc(e.title)}</h4><p>${jam(d)}${e.location?' · '+esc(e.location):''}${e.trainer?' · '+esc(e.trainer):''}</p></div></div>`}).join(''):'<div class="empty">Belum ada jadwal training di bulan ini.</div>'}</div>
   <a class="btn btn-acc" style="margin-top:18px" href="https://asiatopjaya.sharepoint.com/sites/ASIATOPLEARNINGCENTER/SitePages/LMS-Asiatop.aspx?env=WebView" target="_top">Lihat semua di LMS <span class="ar">→</span></a>`;
 }
 document.getElementById('cal').addEventListener('click',e=>{if(e.target.closest('[data-htog]')){SHOWH=!SHOWH;renderCal();return;}const n=e.target.closest('[data-nav]');const d=e.target.closest('button.d');
   if(n){CM=new Date(CM.getFullYear(),CM.getMonth()+ +n.dataset.nav,1);SEL=null;renderCal();}
-  else if(d){SEL=SEL===d.dataset.k?null:d.dataset.k;renderCal();}});
+  else if(d){SEL=SEL===d.dataset.k?null:d.dataset.k;renderCal();if(SEL)evPop(EVENTS.filter(x=>key(new Date(x.date))===SEL));}
+  else{const v=e.target.closest('[data-ev]');if(v)evPop([EVENTS[+v.dataset.ev]]);}});
+const HARI_PJ=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+function evPop(L){if(!L.length)return;L=L.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));let o=document.getElementById('evPop');if(!o){o=document.createElement('div');o.id='evPop';o.className='evpop';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))o.classList.remove('on');});document.addEventListener('keydown',e=>{if(e.key==='Escape')o.classList.remove('on');});}
+  o.innerHTML=`<div class="evbox" role="dialog" aria-modal="true"><button class="evx" data-x aria-label="Tutup">×</button>${L.map(e=>{const d=new Date(e.date),P=e.peserta;return `<section><span class="evtag ${e.program==='sdp'?'sdp':''}">${e.program==='sdp'?'Sales Development Program':e.program==='internal'?'Internal Training':'Training'}</span>${e.terbuka?'<span class="evtag open">Terbuka untuk umum</span>':''}<h3>${esc(e.title)}</h3>
+    <p class="evm">${HARI_PJ[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()} · ${jam(d)}${e.trainer?'<br>Narasumber: <b>'+esc(e.trainer)+'</b>':''}${e.location?'<br>'+esc(e.location):''}</p>${e.desc?`<p class="evd">${esc(e.desc)}</p>`:''}
+    <div class="evq ${e.terbuka?'ya':'tidak'}"><b>Apakah saya bisa mengikuti training ini?</b>${e.terbuka?'Ya, training ini terbuka untuk umum. Hubungi Talent Management (training@asiatop.co.id) untuk mendaftar.':'Tidak, training ini hanya untuk peserta yang ada di daftar training.'}</div>
+    <h4>Peserta${P?' ('+P.length+')':''}</h4>${P&&P.length?`<ol class="evps">${P.map(p=>`<li><b>${esc(p.n)}</b>${p.d?`<small>${esc(p.d)}</small>`:''}</li>`).join('')}</ol>`:'<p class="evd">Daftar peserta belum diumumkan.</p>'}</section>`;}).join('')}</div>`;
+  o.classList.add('on');}
 
 /* ====== GALERI ====== */
 function renderGal(){
@@ -718,7 +736,7 @@ try{if(window.top===window.self)document.body.classList.add('top-level');}catch(
 /* ====== SINKRON LANGSUNG DARI LMS (kalender + foto Our Gallery) ====== */
 fetch(LMS_API.url+'/rest/v1/rpc/lca_get_content',{method:'POST',headers:{apikey:LMS_API.key,'Content-Type':'application/json'},body:'{}'})
  .then(r=>r.ok?r.json():Promise.reject()).then(r=>{const v=r&&r.value;if(!v)return;
-   if(Array.isArray(v.events)&&v.events.length){EVENTS=v.events.map(e=>({date:e.date,title:e.title,location:e.location||'',trainer:e.trainer||''}));CM=null;renderNext();renderCal();}
+   if(Array.isArray(v.events)&&v.events.length){EVENTS=v.events.map(e=>({id:e.id||'',date:e.date,title:e.title,location:e.location||'',trainer:e.trainer||'',desc:e.desc||'',program:e.program||'',terbuka:!!e.terbuka,peserta:Array.isArray(e.peserta)?e.peserta:null}));CM=null;renderNext();renderCal();}
    if(Array.isArray(v.gallery)){const lms=v.gallery.filter(g=>g.photo).map(g=>({src:g.photo,cap:g.title||g.caption||'Our Gallery'}));
      if(lms.length){GAL=[LOCAL_GAL[0],...lms,...LOCAL_GAL.slice(1).filter(g=>!g.lms)];renderGal();}}
    document.getElementById('syncTxt').textContent='Jadwal terupdate saat ini';
