@@ -1,0 +1,1 @@
+(window.__A=window.__A||{})['toko.glb#n']=7;
