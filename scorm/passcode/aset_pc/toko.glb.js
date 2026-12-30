@@ -1,1 +1,1 @@
-(window.__A=window.__A||{})['toko.glb#n']=5;
+(window.__A=window.__A||{})['toko.glb#n']=3;
