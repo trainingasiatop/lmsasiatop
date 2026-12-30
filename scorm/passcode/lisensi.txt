@@ -144,7 +144,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 Tekstur, langit, dan beberapa benda: Poly Haven (CC0)
 
-Suara narator, Ibu pemilik toko, dan sales dibuat dengan AI (Supertonic 3, lisensi OpenRAIL-M). Suara ini bukan rekaman orang.
+Suara narator, pemilik toko, penjaga gudang, dan sales dibuat dengan AI (Supertonic 3, lisensi OpenRAIL-M). Suara ini bukan rekaman orang.
 
 Efek suara: rekaman dari Freesound lewat kumpulan FSD50K, lisensi CC0:
 - PassingCars02.wav, oleh Pingel (freesound.org/s/3183)
