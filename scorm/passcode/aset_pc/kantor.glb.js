@@ -1,1 +1,1 @@
-(window.__A=window.__A||{})['kantor.glb#n']=3;
+(window.__A=window.__A||{})['kantor.glb#n']=2;
