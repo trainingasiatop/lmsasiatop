@@ -1,0 +1,1 @@
+(window.__A=window.__A||{})['katalog#n']=2;
