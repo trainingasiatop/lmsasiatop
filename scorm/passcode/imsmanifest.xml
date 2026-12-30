@@ -4,25 +4,16 @@
   <organizations default="ORG1"><organization identifier="ORG1"><title>PASSCODE: Simulasi Kunjungan Toko</title>
     <item identifier="ITEM1" identifierref="RES1" isvisible="true"><title>PASSCODE: Simulasi Kunjungan Toko</title><adlcp:masteryscore>80</adlcp:masteryscore></item></organization></organizations>
   <resources><resource identifier="RES1" type="webcontent" adlcp:scormtype="sco" href="index.html">
-    <file href="aset/doc.jpg.js"/>
-    <file href="aset/ibu.glb.js"/>
-    <file href="aset/kantor.glb.js"/>
-    <file href="aset/kantor_lm.jpg.js"/>
-    <file href="aset/langit.jpg.js"/>
-    <file href="aset/motor.glb.js"/>
-    <file href="aset/org.glb.js"/>
-    <file href="aset/sales.glb.js"/>
-    <file href="aset/sore.jpg.js"/>
-    <file href="aset/tangan.glb.js"/>
-    <file href="aset/toko.glb.js"/>
-    <file href="aset/toko_dalam.jpg.js"/>
-    <file href="aset/toko_luar.jpg.js"/>
-    <file href="aset/toko_rak.jpg.js"/>
+    <file href="awal.jpg"/>
+    <file href="emo_bingung.jpg"/>
+    <file href="emo_kecewa.jpg"/>
+    <file href="emo_kesal.jpg"/>
+    <file href="emo_marah.jpg"/>
     <file href="gaya.css"/>
     <file href="index.html"/>
     <file href="konfig.js"/>
     <file href="lisensi.txt"/>
+    <file href="merek.png"/>
     <file href="sim.js"/>
-    <file href="suara/BACA_DULU.txt"/>
-  </resource></resources>
+  <file href="aset_hp/doc.jpg.js"/><file href="aset_hp/ibu.glb.js"/><file href="aset_hp/ibu.glb.p0.js"/><file href="aset_hp/ibu.glb.p1.js"/><file href="aset_hp/jalan.glb.js"/><file href="aset_hp/jalan.glb.p0.js"/><file href="aset_hp/jalan.glb.p1.js"/><file href="aset_hp/jalan.glb.p2.js"/><file href="aset_hp/jalan_dekat.jpg.js"/><file href="aset_hp/jalan_jauh.jpg.js"/><file href="aset_hp/kantor.glb.js"/><file href="aset_hp/kantor_lm.jpg.js"/><file href="aset_hp/katalog.js"/><file href="aset_hp/kendaraan.js"/><file href="aset_hp/langit.jpg.js"/><file href="aset_hp/orang.js"/><file href="aset_hp/org.glb.js"/><file href="aset_hp/sales.glb.js"/><file href="aset_hp/sore.jpg.js"/><file href="aset_hp/tangan.glb.js"/><file href="aset_hp/toko.glb.js"/><file href="aset_hp/toko.glb.p0.js"/><file href="aset_hp/toko.glb.p1.js"/><file href="aset_hp/toko_dalam.jpg.js"/><file href="aset_hp/toko_rak.jpg.js"/><file href="aset_pc/bunyi.js"/><file href="aset_pc/doc.jpg.js"/><file href="aset_pc/ibu.glb.js"/><file href="aset_pc/ibu.glb.p0.js"/><file href="aset_pc/ibu.glb.p1.js"/><file href="aset_pc/jalan.glb.js"/><file href="aset_pc/jalan.glb.p0.js"/><file href="aset_pc/jalan.glb.p1.js"/><file href="aset_pc/jalan.glb.p2.js"/><file href="aset_pc/jalan.glb.p3.js"/><file href="aset_pc/jalan.glb.p4.js"/><file href="aset_pc/jalan_dekat.jpg.js"/><file href="aset_pc/jalan_jauh.jpg.js"/><file href="aset_pc/kantor.glb.js"/><file href="aset_pc/kantor.glb.p0.js"/><file href="aset_pc/kantor.glb.p1.js"/><file href="aset_pc/kantor.glb.p2.js"/><file href="aset_pc/kantor_lm.jpg.js"/><file href="aset_pc/katalog.js"/><file href="aset_pc/katalog.p0.js"/><file href="aset_pc/katalog.p1.js"/><file href="aset_pc/kendaraan.js"/><file href="aset_pc/kendaraan.p0.js"/><file href="aset_pc/kendaraan.p1.js"/><file href="aset_pc/langit.jpg.js"/><file href="aset_pc/orang.js"/><file href="aset_pc/orang.p0.js"/><file href="aset_pc/orang.p1.js"/><file href="aset_pc/org.glb.js"/><file href="aset_pc/sales.glb.js"/><file href="aset_pc/sore.jpg.js"/><file href="aset_pc/tangan.glb.js"/><file href="aset_pc/toko.glb.js"/><file href="aset_pc/toko.glb.p0.js"/><file href="aset_pc/toko.glb.p1.js"/><file href="aset_pc/toko.glb.p2.js"/><file href="aset_pc/toko.glb.p3.js"/><file href="aset_pc/toko.glb.p4.js"/><file href="aset_pc/toko_dalam.jpg.js"/><file href="aset_pc/toko_rak.jpg.js"/><file href="aset_pc/vo.js"/></resource></resources>
 </manifest>
